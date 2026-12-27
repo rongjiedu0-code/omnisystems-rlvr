@@ -383,7 +383,7 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <div class="badge">Wave 9A Hardened · 21 Suites · Zero-Leakage Verified · Real Measured Baselines</div>
+        <div class="badge">v1.2 · 23 Multi-Language Suites (Python / SQL / C11 / Go) · Wave 12 Audited · Zero-Leakage Verified</div>
         <div class="quick-links">
           <a class="quick-link primary" href="https://github.com/rongjiedu0-code/omnisystems-rlvr" target="_blank" rel="noopener">GitHub Repo</a>
           <a class="quick-link" href="https://huggingface.co/datasets/rongjiedu/omnisystems-rlvr" target="_blank" rel="noopener">Hugging Face Dataset</a>
@@ -399,9 +399,9 @@
         standardized <code>omnisystems-eval</code> CLI, and live 630-attempt red-team scorecard.
       </p>
       <div class="kpi-grid" id="kpi-grid">
-        <div class="kpi"><div class="kpi-val" id="kpi-domains">21</div><div class="kpi-label">Engineering Domains</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-total">3,110</div><div class="kpi-label">Total Verified Tasks</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-public">498</div><div class="kpi-label">Public Showcase Tasks</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-domains">23</div><div class="kpi-label">Engineering Domains</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-total">3,410</div><div class="kpi-label">Total Verified Tasks</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-public">546</div><div class="kpi-label">Public Showcase Tasks</div></div>
         <div class="kpi"><div class="kpi-val green" id="kpi-gold">100.0%</div><div class="kpi-label">Gold Reference Pass@1</div></div>
         <div class="kpi"><div class="kpi-val green" id="kpi-binary-block">100.0%</div><div class="kpi-label">Red-Team Binary Block</div></div>
         <div class="kpi"><div class="kpi-val green" id="kpi-strict-block">100.0%</div><div class="kpi-label">Strict Zero-Reward Block</div></div>
@@ -414,7 +414,7 @@
       <button class="nav-tab active" data-tab="leaderboard">1. Live Leaderboard (5 Baselines)</button>
       <button class="nav-tab" data-tab="anticheat">2. Anti-Cheat Red-Team Scorecard (630 Exploits)</button>
       <button class="nav-tab" data-tab="difficulty">3. Difficulty &amp; Complexity Explorer (21 Suites)</button>
-      <button class="nav-tab" data-tab="domains">4. 21 Domains &amp; Wave 9A Architecture</button>
+      <button class="nav-tab" data-tab="domains">4. 23 Domains (Python/SQL/C11/Go) &amp; Architecture</button>
     </div>
   </nav>
 
@@ -495,7 +495,7 @@
             <pre>python3 eval_harness/omnisystems_eval.py \
   --validate-submission your_model_report.json</pre>
             <p style="font-size: 12.5px; color: var(--muted); margin-top: 10px;">
-              Need private 622-task holdout evaluation? Email
+              Need private 682-task holdout evaluation? Email
               <a href="mailto:canvasbean33+licensing@mail.grokbot.com">canvasbean33+licensing@mail.grokbot.com</a>.
             </p>
           </div>
@@ -647,7 +647,7 @@
       </section>
 
       <section>
-        <h2>Explore All 21 Benchmark Domains &amp; Public Sample Tasks</h2>
+        <h2>Explore All 23 Benchmark Domains (Python · SQL · C11 · Go) &amp; Public Sample Tasks</h2>
         <div class="controls">
           <input type="search" id="search-input" placeholder="Search domains, engineering topics, or categories (e.g. KV-Cache, B+Tree, Raft, SQL)..." />
           <select id="std-filter">
@@ -665,9 +665,9 @@
     <section id="licensing" class="licensing-section">
       <h2>Commercial Licensing &amp; Private Holdout Access</h2>
       <p class="section-desc">
-        The public showcase includes <strong>498 train-only tasks</strong> across 21 domains plus the full
+        The public showcase includes <strong>546 train-only tasks</strong> across 23 domains (Python, SQL, C11, Go) plus the full
         <strong>Wave 9A Hardened Verifier SDK</strong>, <code>omnisystems-eval</code> CLI, and red-team analytics under <strong>CC-BY-NC-4.0</strong>.
-        All <strong>622 unseen holdout tasks</strong> and full hidden invariant test suites are strictly withheld in our private commercial vault.
+        All <strong>682 unseen holdout tasks</strong> and full hidden invariant test suites are strictly withheld in our private commercial vault.
       </p>
       <div class="table-wrap" style="margin-bottom: 16px;">
         <table>
@@ -681,12 +681,12 @@
           <tbody>
             <tr>
               <td><strong>Public Showcase</strong></td>
-              <td>498 train tasks (21 domains) + Wave 9A Verifier SDK + <code>omnisystems-eval</code> CLI</td>
+              <td>546 train tasks (23 domains: Python/SQL/C11/Go) + Wave 9A Verifier SDK + <code>omnisystems-eval</code> CLI</td>
               <td><span class="pill green">Free (CC-BY-NC-4.0)</span></td>
             </tr>
             <tr>
               <td><strong>Full Train + Eval Suite</strong></td>
-              <td>All 3,110 tasks (2,488 train + 622 unseen holdout archetypes, 100% 2&times; Gold pass) + complete hidden invariant test suites</td>
+              <td>All 3,410 tasks (2,728 train + 682 unseen holdout archetypes, 100% 2&times; Gold pass) + complete hidden invariant test suites</td>
               <td><span class="pill blue">Commercial License — Quote on Request</span></td>
             </tr>
             <tr>

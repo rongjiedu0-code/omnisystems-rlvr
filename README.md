@@ -10,7 +10,7 @@ tags:
   - systems-engineering
   - benchmark
   - anti-cheat
-pretty_name: "OmniSystems-RLVR: 21-Domain Verifier-Backed Systems Engineering Benchmark Suite"
+pretty_name: "OmniSystems-RLVR: 23-Domain Multi-Language Verifier-Backed Systems Engineering Benchmark Suite"
 configs:
   - config_name: secpatch
     data_files:
@@ -96,21 +96,29 @@ configs:
     data_files:
       - split: train
         path: data/mlsys/sample.parquet
+  - config_name: csys
+    data_files:
+      - split: train
+        path: data/csys/sample.parquet
+  - config_name: goconc
+    data_files:
+      - split: train
+        path: data/goconc/sample.parquet
 ---
 
-# OmniSystems-RLVR: 21-Domain Verifier-Backed Systems Engineering Benchmark Suite
+# OmniSystems-RLVR v1.2: 23-Domain Multi-Language Verifier-Backed Systems Engineering Benchmark Suite
 
-**OmniSystems-RLVR** is an institutional-grade portfolio of **21 deterministic, verifier-backed RLVR (Reinforcement Learning with Verifiable Rewards) benchmarks** spanning **3,110 verified engineering tasks** (2,488 train + 622 unseen holdout archetypes).
+**OmniSystems-RLVR** is an institutional-grade portfolio of **23 deterministic, verifier-backed RLVR (Reinforcement Learning with Verifiable Rewards) benchmarks** across **Python, SQL, C11 (GCC 14 ASan/UBSan/LSan), and Go (1.27 `-race`)**, spanning **3,410 verified engineering tasks** (2,728 train + 682 unseen holdout archetypes).
 
 This public showcase release contains:
-- **20% Public Showcase Split** (498 tasks, deterministically sampled strictly from `train` with **ZERO holdout tasks** and **ZERO hidden tests**)
+- **20% Public Showcase Split** (546 tasks across 23 suites, deterministically sampled strictly from `train` with **ZERO holdout tasks** and **ZERO hidden tests**)
 - **Wave 9A Hardened Verifier SDK** (`rlvr_verifier_sdk/`): standalone, installable zero-file anti-cheat Python sandbox with 68/68 exploit regression tests passing
 - **Unified Leaderboard Runner** (`eval_suite.py`): deterministic CLI evaluator producing JSON + Markdown leaderboards
-- **Interactive Showcase Portal** (`docs/index.html`): GitHub Pages-ready explorer for all 21 domains
+- **Interactive Showcase Portal** (`docs/index.html`): GitHub Pages-ready explorer for all 23 domains
 
 ---
 
-## Executive Benchmark Portfolio (21 Domains · 3,110 Total Tasks)
+## Executive Benchmark Portfolio (23 Domains · 3,410 Total Tasks · Python / SQL / C11 / Go)
 
 | # | Benchmark (`config_name`) | Engineering Domain | Train | Holdout | Total | Public Sample (20%) | Gold Pass | Starter Exact | Anti-Cheat Tests |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -135,9 +143,11 @@ This public showcase release contains:
 | 19 | **DBEngine-RLVR** (`dbengine`) | Storage Engines, B+Trees, MVCC & WAL Recovery | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 51 |
 | 20 | **KernelOS-RLVR** (`kernelos`) | OS Schedulers, Virtual Memory, Page Tables & VFS | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 66 |
 | 21 | **MLSys-RLVR** (`mlsys`) | ML Systems, KV-Cache, Continuous Batching & Autograd | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 68 |
-| | **TOTAL / MACRO** | **21 Systems Engineering Domains** | **2,488** | **622** | **3,110** | **498** | **100.0%** | **0.0%** | **589+** |
+| 22 | **CSys-RLVR** (`csys`) | C11 Systems Programming, Memory Allocators & ASan/UBSan/LSan | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 65 |
+| 23 | **GoConc-RLVR** (`goconc`) | Go Concurrency, Lock-Free/Mutex Primitives & `-race` Detector | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 60 |
+| | **TOTAL / MACRO** | **23 Multi-Language Systems Engineering Domains** | **2,728** | **682** | **3,410** | **546** | **100.0%** | **0.0%** | **714+** |
 
-> **Zero-Leakage Guarantee**: Every single holdout task (622 tasks across unseen archetypes) and all hidden invariant test suites are strictly withheld from this public repository and archived in our air-gapped private commercial vault.
+> **Zero-Leakage Guarantee**: Every single holdout task (682 tasks across unseen archetypes) and all hidden invariant test suites are strictly withheld from this public repository and archived in our air-gapped private commercial vault.
 
 ---
 
@@ -226,11 +236,11 @@ python eval_suite.py --predictions my_model_preds.jsonl --output-dir ./eval_repo
 
 ---
 
-## Commercial Licensing (Full 3,110-Task Private Split + Unseen Holdout Sets)
+## Commercial Licensing (Full 3,410-Task Private Split + Unseen Holdout Sets)
 
 This public repository is licensed under **CC-BY-NC-4.0** for research inspection, sandbox verification, and evaluation prototyping.
 
-The **full 100% commercial release** — including all **2,488 training tasks**, all **622 unseen holdout evaluation tasks**, complete hidden invariant test suites, deterministic multi-seed generators, and Wave 9A verifier harnesses — is available under commercial enterprise licensing for:
+The **full 100% commercial release** — including all **2,728 training tasks**, all **682 unseen holdout evaluation tasks**, complete hidden invariant test suites, deterministic multi-seed generators, and Wave 9A verifier harnesses — is available under commercial enterprise licensing for:
 - **Frontier AI Labs** (RLVR post-training, GRPO/PPO reward modeling, contamination-free evals)
 - **RL Data & Evaluation Vendors** (Mercor, Surge AI, Scale AI, Turing, Outlier)
 - **Enterprise Code-Agent Teams** (private CI regression suites for systems engineering agents)
@@ -241,12 +251,12 @@ Contact the maintainers to request the commercial data sheet, SHA-256 vault mani
 
 ## Commercial Licensing & Private Holdout Access
 
-The public showcase includes **498 train-only tasks** across 21 domains plus the full **Wave 9A Hardened Verifier SDK** under **CC-BY-NC-4.0**.
+The public showcase includes **546 train-only tasks** across 23 domains (Python, SQL, C11, Go) plus the full **Wave 9A Hardened Verifier SDK** under **CC-BY-NC-4.0**.
 
 | Tier | Scope | Pricing |
 |---|---|---|
-| **Public Showcase** | 498 train tasks (21 domains) + Wave 9A Verifier SDK | Free (CC-BY-NC-4.0) |
-| **Full Train + Eval Suite** | All 3,110 tasks (2,488 train + 622 unseen holdout archetypes, 100% 2x Gold pass) | Commercial License — Quote on Request |
+| **Public Showcase** | 546 train tasks (23 domains: Python/SQL/C11/Go) + Wave 9A Verifier SDK | Free (CC-BY-NC-4.0) |
+| **Full Train + Eval Suite** | All 3,410 tasks (2,728 train + 682 unseen holdout archetypes, 100% 2x Gold pass) | Commercial License — Quote on Request |
 | **Custom RLVR Domain Build** | Bespoke verifier-backed environments & private anti-cheat holdouts | Custom Quote |
 
 - **Commercial Inquiries**: [canvasbean33+licensing@mail.grokbot.com](mailto:canvasbean33+licensing@mail.grokbot.com)
