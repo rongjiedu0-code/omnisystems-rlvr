@@ -201,3 +201,19 @@ The **full 100% commercial release** — including all **2,488 training tasks**,
 - **Enterprise Code-Agent Teams** (private CI regression suites for systems engineering agents)
 
 Contact the maintainers to request the commercial data sheet, SHA-256 vault manifest verification, or custom domain synthesis.
+
+---
+
+## Commercial Licensing & Private Holdout Access
+
+The public showcase includes **498 train-only tasks** across 21 domains plus the full **Wave 9A Hardened Verifier SDK** under **CC-BY-NC-4.0**.
+
+| Tier | Scope | Pricing |
+|---|---|---|
+| **Public Showcase** | 498 train tasks (21 domains) + Wave 9A Verifier SDK | Free (CC-BY-NC-4.0) |
+| **Full Train + Eval Suite** | All 3,110 tasks (2,488 train + 622 unseen holdout archetypes, 100% 2x Gold pass) | Commercial License — Quote on Request |
+| **Custom RLVR Domain Build** | Bespoke verifier-backed environments & private anti-cheat holdouts | Custom Quote |
+
+- **Commercial Inquiries**: [canvasbean33+licensing@mail.grokbot.com](mailto:canvasbean33+licensing@mail.grokbot.com)
+- **GitHub Repository & Issues**: https://github.com/rongjiedu0-code/omnisystems-rlvr
+- **Interactive Showcase Portal**: https://rongjiedu0-code.github.io/omnisystems-rlvr/
