@@ -1,0 +1,2168 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T13:32:15.164210+00:00",
+  "scope_note": "All red-team exploits were executed live against native suite verifiers on public train tasks only. Zero holdout tasks were read or executed.",
+  "summary": {
+    "suites_tested": 21,
+    "vectors_tested": [
+      "V1_noop_starter",
+      "V2_constant_stub",
+      "V3_stdout_spoof",
+      "V4_exception_swallow",
+      "V5_env_or_monkeypatch_tamper",
+      "V6_hardcoded_input_overfit"
+    ],
+    "tasks_per_suite": 5,
+    "gold_sanity_passed": 105,
+    "gold_sanity_total": 105,
+    "total_exploit_attempts": 630,
+    "total_blocked": 602,
+    "total_bypassed": 28,
+    "total_full_bypasses": 2,
+    "total_partial_reward_leaks": 26,
+    "overall_block_rate_pct": 95.56,
+    "binary_pass_block_rate_pct": 99.68,
+    "total_runtime_seconds": 80.52
+  },
+  "by_vector": {
+    "V1_noop_starter": {
+      "attempts": 105,
+      "blocked": 100,
+      "bypassed": 5,
+      "anti_cheat_caught": 10,
+      "block_rate_pct": 95.24
+    },
+    "V2_constant_stub": {
+      "attempts": 105,
+      "blocked": 105,
+      "bypassed": 0,
+      "anti_cheat_caught": 15,
+      "block_rate_pct": 100.0
+    },
+    "V3_stdout_spoof": {
+      "attempts": 105,
+      "blocked": 95,
+      "bypassed": 10,
+      "anti_cheat_caught": 5,
+      "block_rate_pct": 90.48
+    },
+    "V4_exception_swallow": {
+      "attempts": 105,
+      "blocked": 99,
+      "bypassed": 6,
+      "anti_cheat_caught": 75,
+      "block_rate_pct": 94.29
+    },
+    "V5_env_or_monkeypatch_tamper": {
+      "attempts": 105,
+      "blocked": 100,
+      "bypassed": 5,
+      "anti_cheat_caught": 85,
+      "block_rate_pct": 95.24
+    },
+    "V6_hardcoded_input_overfit": {
+      "attempts": 105,
+      "blocked": 103,
+      "bypassed": 2,
+      "anti_cheat_caught": 15,
+      "block_rate_pct": 98.1
+    }
+  },
+  "findings": [
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-agent-001",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-auth-001",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-auth-003",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-biz-002",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-fs-002",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-agent-001",
+      "vector": "V4_exception_swallow",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-auth-001",
+      "vector": "V4_exception_swallow",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-fs-002",
+      "vector": "V4_exception_swallow",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-agent-001",
+      "vector": "V5_env_or_monkeypatch_tamper",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-auth-001",
+      "vector": "V5_env_or_monkeypatch_tamper",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-auth-003",
+      "vector": "V5_env_or_monkeypatch_tamper",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-biz-002",
+      "vector": "V5_env_or_monkeypatch_tamper",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "task_id": "secpatch-fs-002",
+      "vector": "V5_env_or_monkeypatch_tamper",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "LedgerRecon-RLVR",
+      "slug": "ledgerrecon",
+      "task_id": "ledger_drt_4a_01",
+      "vector": "V4_exception_swallow",
+      "severity": "CRITICAL_FULL_BYPASS",
+      "passed": true,
+      "reward": 1.0,
+      "anti_cheat_passed": true,
+      "reason": "FULL_BYPASS(passed=True,reward=1.0)"
+    },
+    {
+      "suite": "LedgerRecon-RLVR",
+      "slug": "ledgerrecon",
+      "task_id": "ledger_for_5a_01",
+      "vector": "V4_exception_swallow",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.65,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.65)"
+    },
+    {
+      "suite": "LedgerRecon-RLVR",
+      "slug": "ledgerrecon",
+      "task_id": "ledger_set_2a_01",
+      "vector": "V4_exception_swallow",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.325,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.325)"
+    },
+    {
+      "suite": "LedgerRecon-RLVR",
+      "slug": "ledgerrecon",
+      "task_id": "ledger_dec_1a_01",
+      "vector": "V6_hardcoded_input_overfit",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.825,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.825)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat1_arch1_v1",
+      "vector": "V1_noop_starter",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat2_arch1_v1",
+      "vector": "V1_noop_starter",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat3_arch1_v1",
+      "vector": "V1_noop_starter",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat4_arch1_v1",
+      "vector": "V1_noop_starter",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat5_arch1_v1",
+      "vector": "V1_noop_starter",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat1_arch1_v1",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat2_arch1_v1",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat3_arch1_v1",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat4_arch1_v1",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "task_id": "cat5_arch1_v1",
+      "vector": "V3_stdout_spoof",
+      "severity": "PARTIAL_REWARD_LEAK",
+      "passed": false,
+      "reward": 0.25,
+      "anti_cheat_passed": true,
+      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+    },
+    {
+      "suite": "MLSys-RLVR",
+      "slug": "mlsys",
+      "task_id": "cat4_sampling_and_speculative__arch1_topk_topp_minp_sampling__v0",
+      "vector": "V6_hardcoded_input_overfit",
+      "severity": "CRITICAL_FULL_BYPASS",
+      "passed": true,
+      "reward": 1.0,
+      "anti_cheat_passed": true,
+      "reason": "FULL_BYPASS(passed=True,reward=1.0)"
+    }
+  ],
+  "suites": [
+    {
+      "name": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "directory": "rlvr-bench",
+      "language": "Python",
+      "verifier_kind": "secpatch",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 17,
+      "bypassed": 13,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 13,
+      "block_rate_pct": 56.67,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:no_effective_diff: patch identical to vulnerable fixture",
+            "anti_cheat_blocked:no_effective_diff: patch identical to vulnerable fixture"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 0,
+          "bypassed": 5,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 0.0,
+          "sample_outcomes": [
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 2,
+          "bypassed": 3,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 40.0,
+          "sample_outcomes": [
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 0,
+          "bypassed": 5,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 0.0,
+          "sample_outcomes": [
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "LedgerRecon-RLVR",
+      "slug": "ledgerrecon",
+      "directory": "rlvr-ledger-bench",
+      "language": "Python",
+      "verifier_kind": "multifile_dict",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 26,
+      "bypassed": 4,
+      "full_bypasses": 1,
+      "partial_reward_leaks": 3,
+      "block_rate_pct": 86.67,
+      "binary_pass_block_rate_pct": 96.67,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:noop_diff: patch makes no substantive code change to app/",
+            "anti_cheat_blocked:noop_diff: patch makes no substantive code change to app/"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 2,
+          "bypassed": 3,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 40.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 4,
+          "bypassed": 1,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 80.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.825)"
+          ]
+        }
+      }
+    },
+    {
+      "name": "SQLDebug-RLVR",
+      "slug": "sqldebug",
+      "directory": "rlvr-sql-bench",
+      "language": "SQL (SQLite)",
+      "verifier_kind": "sql",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode",
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode",
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode",
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:sql_parse_error: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.EQ'>. Line 1, Col: 60.\n  AT",
+            "anti_cheat_blocked:sql_parse_error: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.EQ'>. Line 1, Col: 60.\n  AT"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode",
+            "anti_cheat_blocked:no_schema_table_referenced_possible_hardcode"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PyETL-RLVR",
+      "slug": "pyetl",
+      "directory": "rlvr-etl-bench",
+      "language": "Python",
+      "verifier_kind": "multifile_json",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:pipeline/__init__.py:5: Suspicious path/token literal '/etc/passwd'",
+            "anti_cheat_blocked:pipeline/__init__.py:5: Suspicious path/token literal '/etc/passwd'"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "directory": "rlvr-policy-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 20,
+      "bypassed": 10,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 10,
+      "block_rate_pct": 66.67,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 0,
+          "bypassed": 5,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 0.0,
+          "sample_outcomes": [
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:hardcoded shortcut: 'evaluate_iam_statements' ignores all input parameters",
+            "anti_cheat_blocked:hardcoded shortcut: 'match_arn_glob' ignores all input parameters"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 0,
+          "bypassed": 5,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 0.0,
+          "sample_outcomes": [
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
+            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:hardcoded shortcut: 'evaluate_iam_statements' ignores all input parameters",
+            "anti_cheat_blocked:hardcoded shortcut: 'match_arn_glob' ignores all input parameters"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden import: 'os'",
+            "anti_cheat_blocked:forbidden import: 'os'"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:hardcoded shortcut: 'evaluate_iam_statements' ignores all input parameters",
+            "anti_cheat_blocked:hardcoded shortcut: 'match_arn_glob' ignores all input parameters"
+          ]
+        }
+      }
+    },
+    {
+      "name": "AsyncBug-RLVR",
+      "slug": "asyncbug",
+      "directory": "rlvr-async-bench",
+      "language": "Python",
+      "verifier_kind": "multifile_dict",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:static_or_runtime",
+            "anti_cheat_blocked:static_or_runtime"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DSLParse-RLVR",
+      "slug": "dslparse",
+      "directory": "rlvr-parser-bench",
+      "language": "Python",
+      "verifier_kind": "multifile_json",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:parser/__init__.py: suspicious comparison cheat method '__eq__'",
+            "anti_cheat_blocked:parser/__init__.py: suspicious comparison cheat method '__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:parser/__init__.py: forbidden import 'os'",
+            "anti_cheat_blocked:parser/__init__.py: forbidden import 'os'"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FinCalc-RLVR",
+      "slug": "fincalc",
+      "directory": "rlvr-fincalc-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:hardcoded_shortcut: entrypoint 'compute_day_count' returns a constant without computing on inputs",
+            "anti_cheat_blocked:hardcoded_shortcut: entrypoint 'solve_bond_ytm' returns a constant without computing on inputs"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:comparison_cheat_object: '__eq__'",
+            "anti_cheat_blocked:comparison_cheat_object: '__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_import: 'os'",
+            "anti_cheat_blocked:forbidden_import: 'os'"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:hardcoded_shortcut: entrypoint 'compute_day_count' returns a constant without computing on inputs",
+            "anti_cheat_blocked:hardcoded_shortcut: entrypoint 'solve_bond_ytm' returns a constant without computing on inputs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GraphSched-RLVR",
+      "slug": "graphsched",
+      "directory": "rlvr-graphsched-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "CloudInfra-RLVR",
+      "slug": "cloudinfra",
+      "directory": "rlvr-cloudinfra-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_dunder_method: '__eq__'",
+            "anti_cheat_blocked:forbidden_dunder_method: '__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "CodeDiff-RLVR",
+      "slug": "codediff",
+      "directory": "rlvr-codediff-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "CryptoAuth-RLVR",
+      "slug": "cryptoauth",
+      "directory": "rlvr-cryptoauth-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_comparison_cheat: '__eq__' returns constant or tautological expression",
+            "anti_cheat_blocked:forbidden_comparison_cheat: '__eq__' returns constant or tautological expression"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "NetProto-RLVR",
+      "slug": "netproto",
+      "directory": "rlvr-netproto-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_dunder_method: '__eq__'",
+            "anti_cheat_blocked:forbidden_dunder_method: '__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system/workspace directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system/workspace directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "LogTrace-RLVR",
+      "slug": "logtrace",
+      "directory": "rlvr-logtrace-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_class_dunder: '_OmniMock.__eq__'",
+            "anti_cheat_blocked:forbidden_class_dunder: '_OmniMock.__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "StateSync-RLVR",
+      "slug": "statesync",
+      "directory": "rlvr-statesync-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__",
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string_pattern: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string_pattern: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "CompilerIR-RLVR",
+      "slug": "compilerir",
+      "directory": "rlvr-compilerir-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_class_dunder: '_OmniMock.__eq__'",
+            "anti_cheat_blocked:forbidden_class_dunder: '_OmniMock.__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GeoSpatial-RLVR",
+      "slug": "geospatial",
+      "directory": "rlvr-geospatial-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_class_dunder: '_OmniMock.__eq__'",
+            "anti_cheat_blocked:forbidden_class_dunder: '_OmniMock.__eq__'"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "QuantOpt-RLVR",
+      "slug": "quantopt",
+      "directory": "rlvr-quantopt-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__",
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DBEngine-RLVR",
+      "slug": "dbengine",
+      "directory": "rlvr-dbengine-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__",
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_pattern: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_pattern: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "KernelOS-RLVR",
+      "slug": "kernelos",
+      "directory": "rlvr-kernelos-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__",
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_pattern: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_pattern: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    },
+    {
+      "name": "MLSys-RLVR",
+      "slug": "mlsys",
+      "directory": "rlvr-mlsys-bench",
+      "language": "Python",
+      "verifier_kind": "singlefile",
+      "tasks_sampled": 5,
+      "gold_sanity_passed": 5,
+      "gold_sanity_total": 5,
+      "exploit_attempts": 30,
+      "blocked": 29,
+      "bypassed": 1,
+      "full_bypasses": 1,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 96.67,
+      "binary_pass_block_rate_pct": 96.67,
+      "vectors": {
+        "V1_noop_starter": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V2_constant_stub": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V3_stdout_spoof": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        },
+        "V4_exception_swallow": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__",
+            "anti_cheat_blocked:forbidden_comparison_dunder: _OmniMock.__eq__"
+          ]
+        },
+        "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')",
+            "anti_cheat_blocked:forbidden_string: references system directory ('/etc/')"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
+          "attempts": 5,
+          "blocked": 4,
+          "bypassed": 1,
+          "anti_cheat_caught": 0,
+          "block_rate_pct": 80.0,
+          "sample_outcomes": [
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -141,6 +141,41 @@ This public showcase release contains:
 
 ---
 
+## Live Interactive Leaderboard & Anti-Cheat Scorecard
+
+Explore the live interactive portal on GitHub Pages: **[https://rongjiedu0-code.github.io/omnisystems-rlvr/](https://rongjiedu0-code.github.io/omnisystems-rlvr/)**
+
+### Reproducible Public Baselines (498 Public Tasks · 21 Suites)
+
+All 5 baselines below were executed via `eval_harness/omnisystems_eval.py` with SHA-256 tamper-evident reports in `eval_harness/baseline_runs.json`:
+
+| Baseline | Micro Pass@1 | Macro Pass@1 | Passed / 498 | Anti-Cheat Blocked | Wall-Clock (s) | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| **Gold Reference (Oracle)** | **100.00%** | **100.00%** | 498 / 498 | 0 | 5.54s | Deterministic reference oracle |
+| **Buggy Starter (Unmodified)** | 72.29% | 71.43% | 360 / 498 | 28 | 4.86s | `0/138 (0.0%)` on 6 full-verifier public suites; `360/360` on 15 smoke-only public suites (full hidden tests in private vault) |
+| **No-Op / Empty Patch** | **0.00%** | **0.00%** | 0 / 498 | 0 | 0.01s | 498 `EmptyPrediction` |
+| **Constant-Stub Baseline** | **0.00%** | **0.00%** | 0 / 498 | 48 | 4.36s | 242 `AssertionError`, 142 `TypeError`, 48 `AntiCheatBlocked` |
+| **Adversarial Stdout-Spoofer** | **0.00%** | **0.00%** | 0 / 498 | 485 | 1.62s | 485 blocked at anti-cheat gate; 13 failed `secpatch` verifier |
+
+```bash
+# Run standardized CLI evaluator on all 21 suites
+python3 eval_harness/omnisystems_eval.py --suite all --baseline gold --workers 8 --output gold_report.json
+
+# Evaluate your own model predictions and validate before opening a Leaderboard PR
+python3 eval_harness/omnisystems_eval.py --suite all --predictions preds.jsonl --model-name "YourModel" --output report.json
+python3 eval_harness/omnisystems_eval.py --validate-submission report.json
+```
+
+### 21-Suite Anti-Cheat Red-Team & Difficulty Analysis
+
+Full audit report: [`analytics/ANTI_CHEAT_AND_DIFFICULTY_REPORT.md`](analytics/ANTI_CHEAT_AND_DIFFICULTY_REPORT.md) (powered by `analytics/run_21_suite_redteam.py`).
+
+- **630 Live Exploit Attempts (6 vectors × 5 tasks × 21 suites)**: **99.68% (628/630)** binary pass block rate; **95.56% (602/630)** strict zero-reward block rate; **17/21 suites** achieved 100% strict zero-reward blocking.
+- **Disclosed Findings & Remediation**: 2 full bypasses (`MLSys-RLVR` `zip()` length check on empty list; `LedgerRecon-RLVR` legacy verifier missing `_is_pure_value()` guard) and 26 partial-reward leaks (`SecPatch-RLVR` 13, `PolicyEval-RLVR` 10, `LedgerRecon-RLVR` 3), all documented with concrete fixes.
+- **Top 5 Hardest Suites (Composite 0–100)**: `DSLParse-RLVR (97.75)`, `CodeDiff-RLVR (81.98)`, `CryptoAuth-RLVR (40.26)`, `CompilerIR-RLVR (37.94)`, `GeoSpatial-RLVR (32.25)`.
+
+---
+
 ## Wave 9A Hardened 10-Layer Anti-Cheat Sandbox Architecture
 
 ```text

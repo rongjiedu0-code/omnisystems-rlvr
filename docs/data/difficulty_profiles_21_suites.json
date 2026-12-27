@@ -1,0 +1,968 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T13:32:15.164210+00:00",
+  "scope_note": "Structural complexity metrics are measured across all 498 public train sample tasks (public_release/data/<slug>/sample.jsonl) and their matching train test harnesses. Aggregate holdout counts come from public suite_catalog.json. Zero holdout content is included.",
+  "composite_formula": {
+    "description": "Min-max normalized weighted sum across the 21 suites scaled to [0, 100].",
+    "weights": {
+      "median_gold_loc": 0.25,
+      "median_starter_to_gold_diff_lines": 0.3,
+      "median_cyclomatic_complexity": 0.2,
+      "median_ast_nodes": 0.1,
+      "median_verifier_assertions": 0.15
+    },
+    "tiers": {
+      "Extreme": ">= 55.0",
+      "Very Hard": "30.0 to 54.99",
+      "Hard": "< 30.0"
+    }
+  },
+  "summary": {
+    "suites_profiled": 21,
+    "public_train_tasks_profiled": 498,
+    "total_train_tasks": 2488,
+    "total_private_holdout_tasks": 622,
+    "total_suite_tasks": 3110,
+    "tier_counts": {
+      "Extreme": 2,
+      "Very Hard": 4,
+      "Hard": 15
+    },
+    "top_5_hardest": [
+      {
+        "rank": 1,
+        "name": "DSLParse-RLVR",
+        "slug": "dslparse",
+        "composite_difficulty_score": 97.75,
+        "difficulty_tier": "Extreme",
+        "median_gold_loc": 94.0,
+        "median_diff_lines": 105.0,
+        "median_cyclomatic": 41.5
+      },
+      {
+        "rank": 2,
+        "name": "CodeDiff-RLVR",
+        "slug": "codediff",
+        "composite_difficulty_score": 81.98,
+        "difficulty_tier": "Extreme",
+        "median_gold_loc": 77.5,
+        "median_diff_lines": 97.5,
+        "median_cyclomatic": 31.5
+      },
+      {
+        "rank": 3,
+        "name": "CryptoAuth-RLVR",
+        "slug": "cryptoauth",
+        "composite_difficulty_score": 40.26,
+        "difficulty_tier": "Very Hard",
+        "median_gold_loc": 40.5,
+        "median_diff_lines": 45.0,
+        "median_cyclomatic": 19.5
+      },
+      {
+        "rank": 4,
+        "name": "CompilerIR-RLVR",
+        "slug": "compilerir",
+        "composite_difficulty_score": 37.94,
+        "difficulty_tier": "Very Hard",
+        "median_gold_loc": 44.5,
+        "median_diff_lines": 44.0,
+        "median_cyclomatic": 18.0
+      },
+      {
+        "rank": 5,
+        "name": "GeoSpatial-RLVR",
+        "slug": "geospatial",
+        "composite_difficulty_score": 32.25,
+        "difficulty_tier": "Very Hard",
+        "median_gold_loc": 38.0,
+        "median_diff_lines": 43.0,
+        "median_cyclomatic": 13.0
+      }
+    ]
+  },
+  "suites": [
+    {
+      "name": "SecPatch-RLVR",
+      "slug": "secpatch",
+      "directory": "rlvr-bench",
+      "domain_area": "Application Security & Vulnerability Patching",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 13,
+        "full_train": 64,
+        "private_holdout": 16,
+        "total": 80
+      },
+      "gold_loc": {
+        "median": 18.0,
+        "mean": 17.69,
+        "p90": 25.8
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 17.0,
+        "mean": 16.62
+      },
+      "ast_nodes": {
+        "median": 161.0,
+        "mean": 157.08
+      },
+      "cyclomatic_complexity": {
+        "median": 6.0,
+        "mean": 6.23
+      },
+      "verifier_assertions": {
+        "median": 4.0,
+        "mean": 4.0,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.2261
+      },
+      "verifier_latency_ms": {
+        "median": 370.77,
+        "mean": 387.26
+      },
+      "composite_difficulty_score": 7.13,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "LedgerRecon-RLVR",
+      "slug": "ledgerrecon",
+      "directory": "rlvr-ledger-bench",
+      "domain_area": "Double-Entry Accounting & Ledger Reconciliation",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 29.0,
+        "mean": 30.33,
+        "p90": 40.8
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 35.0,
+        "mean": 35.71
+      },
+      "ast_nodes": {
+        "median": 241.5,
+        "mean": 263.54
+      },
+      "cyclomatic_complexity": {
+        "median": 6.0,
+        "mean": 6.88
+      },
+      "verifier_assertions": {
+        "median": 5.0,
+        "mean": 5.58,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.184
+      },
+      "verifier_latency_ms": {
+        "median": 179.8,
+        "mean": 181.53
+      },
+      "composite_difficulty_score": 18.75,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "SQLDebug-RLVR",
+      "slug": "sqldebug",
+      "directory": "rlvr-sql-bench",
+      "domain_area": "Analytical SQL Debugging & Query Semantics",
+      "language": "SQL (SQLite)",
+      "task_counts": {
+        "public_sample_train": 29,
+        "full_train": 144,
+        "private_holdout": 36,
+        "total": 180
+      },
+      "gold_loc": {
+        "median": 19.0,
+        "mean": 19.38,
+        "p90": 32.0
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 11.0,
+        "mean": 15.03
+      },
+      "ast_nodes": {
+        "median": 87.0,
+        "mean": 91.48
+      },
+      "cyclomatic_complexity": {
+        "median": 6.0,
+        "mean": 6.07
+      },
+      "verifier_assertions": {
+        "median": 12.0,
+        "mean": 12.0,
+        "median_test_functions": 4.0,
+        "check_density_per_loc": 0.6192
+      },
+      "verifier_latency_ms": {
+        "median": 105.89,
+        "mean": 105.05
+      },
+      "composite_difficulty_score": 16.7,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "PyETL-RLVR",
+      "slug": "pyetl",
+      "directory": "rlvr-etl-bench",
+      "domain_area": "Idempotent Data Pipelines & ETL Engineering",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 45.0,
+        "mean": 46.25,
+        "p90": 66.5
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 29.0,
+        "mean": 32.54
+      },
+      "ast_nodes": {
+        "median": 415.0,
+        "mean": 400.0
+      },
+      "cyclomatic_complexity": {
+        "median": 13.0,
+        "mean": 13.83
+      },
+      "verifier_assertions": {
+        "median": 6.0,
+        "mean": 6.0,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.1297
+      },
+      "verifier_latency_ms": {
+        "median": 40.49,
+        "mean": 41.51
+      },
+      "composite_difficulty_score": 29.82,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "PolicyEval-RLVR",
+      "slug": "policyeval",
+      "directory": "rlvr-policy-bench",
+      "domain_area": "RBAC/ABAC Access Control & Policy Evaluation",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 27.0,
+        "mean": 29.0,
+        "p90": 42.7
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 32.0,
+        "mean": 34.08
+      },
+      "ast_nodes": {
+        "median": 277.5,
+        "mean": 277.04
+      },
+      "cyclomatic_complexity": {
+        "median": 15.0,
+        "mean": 13.67
+      },
+      "verifier_assertions": {
+        "median": 6.5,
+        "mean": 6.5,
+        "median_test_functions": 4.5,
+        "check_density_per_loc": 0.2241
+      },
+      "verifier_latency_ms": {
+        "median": 184.05,
+        "mean": 185.45
+      },
+      "composite_difficulty_score": 24.96,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "AsyncBug-RLVR",
+      "slug": "asyncbug",
+      "directory": "rlvr-async-bench",
+      "domain_area": "Async Concurrency, Race Conditions & Deadlocks",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 39.0,
+        "mean": 40.42,
+        "p90": 50.7
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 23.5,
+        "mean": 22.83
+      },
+      "ast_nodes": {
+        "median": 288.5,
+        "mean": 312.79
+      },
+      "cyclomatic_complexity": {
+        "median": 7.5,
+        "mean": 8.0
+      },
+      "verifier_assertions": {
+        "median": 5.0,
+        "mean": 5.25,
+        "median_test_functions": 1.0,
+        "check_density_per_loc": 0.1299
+      },
+      "verifier_latency_ms": {
+        "median": 200.38,
+        "mean": 200.55
+      },
+      "composite_difficulty_score": 19.98,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "DSLParse-RLVR",
+      "slug": "dslparse",
+      "directory": "rlvr-parser-bench",
+      "domain_area": "Recursive-Descent Parsers, ASTs & DSL Compilers",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 94.0,
+        "mean": 112.54,
+        "p90": 200.8
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 105.0,
+        "mean": 129.75
+      },
+      "ast_nodes": {
+        "median": 878.0,
+        "mean": 1044.04
+      },
+      "cyclomatic_complexity": {
+        "median": 41.5,
+        "mean": 47.58
+      },
+      "verifier_assertions": {
+        "median": 10.5,
+        "mean": 11.38,
+        "median_test_functions": 3.0,
+        "check_density_per_loc": 0.1011
+      },
+      "verifier_latency_ms": {
+        "median": 29.36,
+        "mean": 29.6
+      },
+      "composite_difficulty_score": 97.75,
+      "difficulty_tier": "Extreme"
+    },
+    {
+      "name": "FinCalc-RLVR",
+      "slug": "fincalc",
+      "directory": "rlvr-fincalc-bench",
+      "domain_area": "Fixed-Income, Quantitative Finance & Exact Decimal Math",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 43.0,
+        "mean": 44.38,
+        "p90": 59.2
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 19.0,
+        "mean": 23.83
+      },
+      "ast_nodes": {
+        "median": 363.0,
+        "mean": 375.88
+      },
+      "cyclomatic_complexity": {
+        "median": 8.5,
+        "mean": 10.04
+      },
+      "verifier_assertions": {
+        "median": 8.0,
+        "mean": 9.33,
+        "median_test_functions": 4.0,
+        "check_density_per_loc": 0.2102
+      },
+      "verifier_latency_ms": {
+        "median": 197.19,
+        "mean": 195.88
+      },
+      "composite_difficulty_score": 25.93,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "GraphSched-RLVR",
+      "slug": "graphsched",
+      "directory": "rlvr-graphsched-bench",
+      "domain_area": "DAG Scheduling, Resource Allocation & Graph Algorithms",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 32.0,
+        "mean": 34.79,
+        "p90": 48.8
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 15.0,
+        "mean": 24.21
+      },
+      "ast_nodes": {
+        "median": 298.5,
+        "mean": 329.46
+      },
+      "cyclomatic_complexity": {
+        "median": 11.0,
+        "mean": 13.79
+      },
+      "verifier_assertions": {
+        "median": 7.0,
+        "mean": 7.04,
+        "median_test_functions": 7.0,
+        "check_density_per_loc": 0.2024
+      },
+      "verifier_latency_ms": {
+        "median": 47.74,
+        "mean": 50.08
+      },
+      "composite_difficulty_score": 20.18,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "CloudInfra-RLVR",
+      "slug": "cloudinfra",
+      "directory": "rlvr-cloudinfra-bench",
+      "domain_area": "Cloud Networking, IAM, Routing & Infra Control Planes",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 35.5,
+        "mean": 36.12,
+        "p90": 48.9
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 25.0,
+        "mean": 28.67
+      },
+      "ast_nodes": {
+        "median": 370.5,
+        "mean": 371.21
+      },
+      "cyclomatic_complexity": {
+        "median": 19.0,
+        "mean": 18.83
+      },
+      "verifier_assertions": {
+        "median": 4.0,
+        "mean": 4.08,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.113
+      },
+      "verifier_latency_ms": {
+        "median": 46.0,
+        "mean": 46.43
+      },
+      "composite_difficulty_score": 25.3,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "CodeDiff-RLVR",
+      "slug": "codediff",
+      "directory": "rlvr-codediff-bench",
+      "domain_area": "Myers Diff, 3-Way Merge & Patch Application",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 77.5,
+        "mean": 90.5,
+        "p90": 125.3
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 97.5,
+        "mean": 108.17
+      },
+      "ast_nodes": {
+        "median": 804.5,
+        "mean": 885.92
+      },
+      "cyclomatic_complexity": {
+        "median": 31.5,
+        "mean": 40.0
+      },
+      "verifier_assertions": {
+        "median": 9.5,
+        "mean": 10.71,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.1183
+      },
+      "verifier_latency_ms": {
+        "median": 41.1,
+        "mean": 42.14
+      },
+      "composite_difficulty_score": 81.98,
+      "difficulty_tier": "Extreme"
+    },
+    {
+      "name": "CryptoAuth-RLVR",
+      "slug": "cryptoauth",
+      "directory": "rlvr-cryptoauth-bench",
+      "domain_area": "Applied Cryptography, JWT/MAC & Constant-Time Auth",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 40.5,
+        "mean": 38.79,
+        "p90": 48.7
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 45.0,
+        "mean": 43.96
+      },
+      "ast_nodes": {
+        "median": 445.0,
+        "mean": 427.21
+      },
+      "cyclomatic_complexity": {
+        "median": 19.5,
+        "mean": 20.75
+      },
+      "verifier_assertions": {
+        "median": 8.0,
+        "mean": 8.29,
+        "median_test_functions": 4.0,
+        "check_density_per_loc": 0.2137
+      },
+      "verifier_latency_ms": {
+        "median": 52.22,
+        "mean": 52.83
+      },
+      "composite_difficulty_score": 40.26,
+      "difficulty_tier": "Very Hard"
+    },
+    {
+      "name": "NetProto-RLVR",
+      "slug": "netproto",
+      "directory": "rlvr-netproto-bench",
+      "domain_area": "Network Protocol Framing, Parsers & State Machines",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 29.0,
+        "mean": 31.33,
+        "p90": 48.4
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 17.0,
+        "mean": 19.92
+      },
+      "ast_nodes": {
+        "median": 262.5,
+        "mean": 298.58
+      },
+      "cyclomatic_complexity": {
+        "median": 10.0,
+        "mean": 11.5
+      },
+      "verifier_assertions": {
+        "median": 3.0,
+        "mean": 3.92,
+        "median_test_functions": 3.0,
+        "check_density_per_loc": 0.1251
+      },
+      "verifier_latency_ms": {
+        "median": 48.14,
+        "mean": 47.73
+      },
+      "composite_difficulty_score": 12.79,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "LogTrace-RLVR",
+      "slug": "logtrace",
+      "directory": "rlvr-logtrace-bench",
+      "domain_area": "Distributed Tracing, Log Correlation & Observability",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 39.5,
+        "mean": 40.0,
+        "p90": 60.1
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 43.5,
+        "mean": 44.92
+      },
+      "ast_nodes": {
+        "median": 345.5,
+        "mean": 353.54
+      },
+      "cyclomatic_complexity": {
+        "median": 14.0,
+        "mean": 14.42
+      },
+      "verifier_assertions": {
+        "median": 6.0,
+        "mean": 6.25,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.1562
+      },
+      "verifier_latency_ms": {
+        "median": 60.03,
+        "mean": 57.15
+      },
+      "composite_difficulty_score": 32.12,
+      "difficulty_tier": "Very Hard"
+    },
+    {
+      "name": "StateSync-RLVR",
+      "slug": "statesync",
+      "directory": "rlvr-statesync-bench",
+      "domain_area": "CRDTs, Raft/Consensus & Distributed State Replication",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 23.0,
+        "mean": 25.46,
+        "p90": 39.6
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 26.5,
+        "mean": 29.21
+      },
+      "ast_nodes": {
+        "median": 251.5,
+        "mean": 247.79
+      },
+      "cyclomatic_complexity": {
+        "median": 8.5,
+        "mean": 9.12
+      },
+      "verifier_assertions": {
+        "median": 6.0,
+        "mean": 5.62,
+        "median_test_functions": 3.0,
+        "check_density_per_loc": 0.2207
+      },
+      "verifier_latency_ms": {
+        "median": 46.74,
+        "mean": 45.92
+      },
+      "composite_difficulty_score": 17.22,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "CompilerIR-RLVR",
+      "slug": "compilerir",
+      "directory": "rlvr-compilerir-bench",
+      "domain_area": "SSA IR, Dataflow Analysis & Compiler Optimizations",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 44.5,
+        "mean": 47.58,
+        "p90": 71.2
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 44.0,
+        "mean": 50.58
+      },
+      "ast_nodes": {
+        "median": 485.5,
+        "mean": 490.0
+      },
+      "cyclomatic_complexity": {
+        "median": 18.0,
+        "mean": 22.29
+      },
+      "verifier_assertions": {
+        "median": 6.0,
+        "mean": 6.38,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.1341
+      },
+      "verifier_latency_ms": {
+        "median": 44.65,
+        "mean": 45.32
+      },
+      "composite_difficulty_score": 37.94,
+      "difficulty_tier": "Very Hard"
+    },
+    {
+      "name": "GeoSpatial-RLVR",
+      "slug": "geospatial",
+      "directory": "rlvr-geospatial-bench",
+      "domain_area": "Computational Geometry, R-Trees & Geospatial Indexing",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 38.0,
+        "mean": 40.79,
+        "p90": 62.0
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 43.0,
+        "mean": 44.21
+      },
+      "ast_nodes": {
+        "median": 392.5,
+        "mean": 456.88
+      },
+      "cyclomatic_complexity": {
+        "median": 13.0,
+        "mean": 13.71
+      },
+      "verifier_assertions": {
+        "median": 6.5,
+        "mean": 7.12,
+        "median_test_functions": 3.0,
+        "check_density_per_loc": 0.1746
+      },
+      "verifier_latency_ms": {
+        "median": 58.76,
+        "mean": 57.44
+      },
+      "composite_difficulty_score": 32.25,
+      "difficulty_tier": "Very Hard"
+    },
+    {
+      "name": "QuantOpt-RLVR",
+      "slug": "quantopt",
+      "directory": "rlvr-quantopt-bench",
+      "domain_area": "Numerical Optimization, LP/QP & Quantitative Portfolio Math",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 34.0,
+        "mean": 34.92,
+        "p90": 48.0
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 32.0,
+        "mean": 33.96
+      },
+      "ast_nodes": {
+        "median": 373.0,
+        "mean": 395.21
+      },
+      "cyclomatic_complexity": {
+        "median": 12.5,
+        "mean": 14.92
+      },
+      "verifier_assertions": {
+        "median": 5.0,
+        "mean": 6.25,
+        "median_test_functions": 5.0,
+        "check_density_per_loc": 0.179
+      },
+      "verifier_latency_ms": {
+        "median": 49.48,
+        "mean": 51.32
+      },
+      "composite_difficulty_score": 24.81,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "DBEngine-RLVR",
+      "slug": "dbengine",
+      "directory": "rlvr-dbengine-bench",
+      "domain_area": "Storage Engines, B+Trees, MVCC & WAL Recovery",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 32.0,
+        "mean": 34.92,
+        "p90": 53.4
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 8.0,
+        "mean": 9.67
+      },
+      "ast_nodes": {
+        "median": 228.5,
+        "mean": 246.79
+      },
+      "cyclomatic_complexity": {
+        "median": 9.0,
+        "mean": 9.58
+      },
+      "verifier_assertions": {
+        "median": 2.0,
+        "mean": 2.58,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.0739
+      },
+      "verifier_latency_ms": {
+        "median": 47.67,
+        "mean": 48.88
+      },
+      "composite_difficulty_score": 8.54,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "KernelOS-RLVR",
+      "slug": "kernelos",
+      "directory": "rlvr-kernelos-bench",
+      "domain_area": "OS Schedulers, Virtual Memory, Page Tables & VFS",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 46.0,
+        "mean": 50.21,
+        "p90": 67.7
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 36.5,
+        "mean": 38.83
+      },
+      "ast_nodes": {
+        "median": 390.5,
+        "mean": 418.67
+      },
+      "cyclomatic_complexity": {
+        "median": 16.5,
+        "mean": 17.83
+      },
+      "verifier_assertions": {
+        "median": 2.0,
+        "mean": 2.5,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.0498
+      },
+      "verifier_latency_ms": {
+        "median": 46.77,
+        "mean": 46.9
+      },
+      "composite_difficulty_score": 28.1,
+      "difficulty_tier": "Hard"
+    },
+    {
+      "name": "MLSys-RLVR",
+      "slug": "mlsys",
+      "directory": "rlvr-mlsys-bench",
+      "domain_area": "ML Systems, KV-Cache, Continuous Batching & Autograd",
+      "language": "Python",
+      "task_counts": {
+        "public_sample_train": 24,
+        "full_train": 120,
+        "private_holdout": 30,
+        "total": 150
+      },
+      "gold_loc": {
+        "median": 28.5,
+        "mean": 28.83,
+        "p90": 36.0
+      },
+      "starter_to_gold_diff_lines": {
+        "median": 6.5,
+        "mean": 7.5
+      },
+      "ast_nodes": {
+        "median": 278.5,
+        "mean": 280.88
+      },
+      "cyclomatic_complexity": {
+        "median": 8.0,
+        "mean": 9.08
+      },
+      "verifier_assertions": {
+        "median": 2.0,
+        "mean": 3.21,
+        "median_test_functions": 2.0,
+        "check_density_per_loc": 0.1113
+      },
+      "verifier_latency_ms": {
+        "median": 43.88,
+        "mean": 44.23
+      },
+      "composite_difficulty_score": 7.0,
+      "difficulty_tier": "Hard"
+    }
+  ]
+}

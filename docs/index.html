@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniSystems-RLVR — 21-Domain Verifier-Backed Systems Engineering Benchmark Suite</title>
+  <title>OmniSystems-RLVR — Benchmark Portal, Live Leaderboard &amp; Anti-Cheat Scorecard</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -16,6 +16,8 @@
       --accent-2: #818cf8;
       --green: #34d399;
       --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #c084fc;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -24,12 +26,22 @@
       color: var(--text);
       line-height: 1.55;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     header {
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, #10182b 0%, var(--bg) 100%);
-      padding: 48px 24px 36px;
+      padding: 40px 24px 30px;
     }
-    .container { max-width: 1220px; margin: 0 auto; }
+    .container { max-width: 1260px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
     .badge {
       display: inline-block;
       padding: 4px 12px;
@@ -40,28 +52,210 @@
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 14px;
     }
-    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .subtitle { color: var(--muted); max-width: 780px; font-size: 16px; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .quick-link {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: border-color 0.15s ease;
+    }
+    .quick-link:hover { border-color: var(--accent); text-decoration: none; color: var(--accent); }
+    .quick-link.primary {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+    }
+    h1 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); max-width: 840px; font-size: 15.5px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      margin-top: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
     }
     .kpi {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 15px 16px;
     }
-    .kpi-val { font-size: 26px; font-weight: 800; color: var(--accent); }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--accent); }
     .kpi-val.green { color: var(--green); }
-    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
-    main { padding: 32px 24px 64px; }
-    section { margin-bottom: 42px; }
-    h2 { font-size: 22px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-val.red { color: var(--red); }
+    .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+    .nav-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+    }
+    .nav-tabs-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-tab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); border-color: var(--accent); }
+    .nav-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    main { padding: 28px 24px 64px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 21px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .section-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; max-width: 900px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .callout {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .callout.info {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .callout.danger {
+      background: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .callout strong { color: var(--amber); }
+    .callout.info strong { color: var(--accent); }
+    .callout.danger strong { color: var(--red); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th {
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: var(--accent); }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+    .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    .pill {
+      display: inline-block;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--text);
+      margin: 2px 3px 2px 0;
+      white-space: nowrap;
+    }
+    .pill.green { color: var(--green); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.09); }
+    .pill.amber { color: var(--amber); border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.09); }
+    .pill.red { color: var(--red); border-color: rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.1); }
+    .pill.blue { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); }
+    .pill.purple { color: var(--purple); border-color: rgba(192, 132, 252, 0.35); background: rgba(192, 132, 252, 0.1); }
+    .bar-track {
+      width: 110px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.amber { background: var(--amber); }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.purple { background: var(--purple); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    input[type="search"], select {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    input[type="search"] { flex: 1; min-width: 240px; }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .vector-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .vector-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .vector-name { font-size: 12px; font-weight: 700; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .vector-rate { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .vector-sub { font-size: 11.5px; color: var(--muted); }
+    .matrix-cell {
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 4px 6px;
+      display: inline-block;
+      min-width: 44px;
+    }
+    .cell-ok { background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .cell-warn { background: rgba(251, 191, 36, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .cell-fail { background: rgba(248, 113, 113, 0.18); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.45); }
     .arch-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -76,24 +270,6 @@
     .arch-layer { font-size: 11px; font-weight: 700; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.06em; }
     .arch-title { font-size: 14px; font-weight: 700; margin: 4px 0; }
     .arch-desc { font-size: 12.5px; color: var(--muted); }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      align-items: center;
-    }
-    input[type="search"], select {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-    input[type="search"] { flex: 1; min-width: 240px; }
-    input[type="search"]:focus, select:focus { border-color: var(--accent); }
     .domain-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -121,15 +297,7 @@
       border-radius: 6px;
     }
     .domain-area { font-size: 13px; color: var(--muted); }
-    .stat-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
-    .pill {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: var(--text);
-    }
-    .pill.green { color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
     .btn {
       margin-top: auto;
       background: rgba(56, 189, 248, 0.14);
@@ -142,6 +310,19 @@
       cursor: pointer;
     }
     .btn:hover { background: rgba(56, 189, 248, 0.24); }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; margin-top: 0; }
+    pre {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dbeafe;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -184,16 +365,10 @@
       cursor: pointer;
     }
     .tab-btn.active { color: var(--accent); border-color: var(--accent); }
-    pre {
-      background: #070b14;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      overflow-x: auto;
-      font-size: 12.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: pre-wrap;
-      word-break: break-word;
+    .licensing-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
     }
     footer {
       border-top: 1px solid var(--border);
@@ -207,41 +382,326 @@
 <body>
   <header>
     <div class="container">
-      <div class="badge">Wave 9A Hardened · Zero-Leakage Verified · Hugging Face &amp; GitHub Ready</div>
-      <h1>OmniSystems-RLVR Benchmark Suite</h1>
+      <div class="top-bar">
+        <div class="badge">Wave 9A Hardened · 21 Suites · Zero-Leakage Verified · Real Measured Baselines</div>
+        <div class="quick-links">
+          <a class="quick-link primary" href="https://github.com/rongjiedu0-code/omnisystems-rlvr" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="quick-link" href="https://huggingface.co/datasets/rongjiedu/omnisystems-rlvr" target="_blank" rel="noopener">Hugging Face Dataset</a>
+          <a class="quick-link" href="https://github.com/rongjiedu0-code/omnisystems-rlvr/blob/main/eval_harness/EVAL_HARNESS_README.md" target="_blank" rel="noopener">Eval CLI Docs</a>
+          <a class="quick-link" href="https://github.com/rongjiedu0-code/omnisystems-rlvr/blob/main/analytics/ANTI_CHEAT_AND_DIFFICULTY_REPORT.md" target="_blank" rel="noopener">Red-Team Report</a>
+          <a class="quick-link" href="#licensing">Commercial Licensing</a>
+        </div>
+      </div>
+      <h1>OmniSystems-RLVR Benchmark Portal &amp; Live Leaderboard</h1>
       <p class="subtitle">
-        21 deterministic, verifier-backed systems engineering RLVR benchmarks spanning 3,110 verified tasks
-        (2,488 train + 622 unseen holdout archetypes), backed by a 10-layer zero-file anti-cheat Python sandbox.
+        21 deterministic, verifier-backed systems engineering RLVR benchmarks spanning <strong>3,110 verified tasks</strong>
+        (2,488 train + 622 unseen holdout archetypes), backed by a 10-layer zero-file anti-cheat Python sandbox,
+        standardized <code>omnisystems-eval</code> CLI, and live 630-attempt red-team scorecard.
       </p>
       <div class="kpi-grid" id="kpi-grid">
         <div class="kpi"><div class="kpi-val" id="kpi-domains">21</div><div class="kpi-label">Engineering Domains</div></div>
         <div class="kpi"><div class="kpi-val" id="kpi-total">3,110</div><div class="kpi-label">Total Verified Tasks</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-public">498</div><div class="kpi-label">Public 20% Showcase</div></div>
-        <div class="kpi"><div class="kpi-val green" id="kpi-gold">100.0%</div><div class="kpi-label">Gold Exact Pass</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-starter">0.0%</div><div class="kpi-label">Starter Exact Pass</div></div>
-        <div class="kpi"><div class="kpi-val green" id="kpi-ac">68 / 68</div><div class="kpi-label">Wave 9A SDK Anti-Cheat</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-public">498</div><div class="kpi-label">Public Showcase Tasks</div></div>
+        <div class="kpi"><div class="kpi-val green" id="kpi-gold">100.0%</div><div class="kpi-label">Gold Reference Pass@1</div></div>
+        <div class="kpi"><div class="kpi-val green" id="kpi-binary-block">99.68%</div><div class="kpi-label">Red-Team Binary Block</div></div>
+        <div class="kpi"><div class="kpi-val amber" id="kpi-strict-block">95.56%</div><div class="kpi-label">Strict Zero-Reward Block</div></div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section>
-      <h2>Wave 9A 10-Layer Anti-Cheat Sandbox Architecture</h2>
-      <div class="arch-grid" id="arch-grid"></div>
-    </section>
+  <nav class="nav-tabs" aria-label="Portal sections">
+    <div class="nav-tabs-inner">
+      <button class="nav-tab active" data-tab="leaderboard">1. Live Leaderboard (5 Baselines)</button>
+      <button class="nav-tab" data-tab="anticheat">2. Anti-Cheat Red-Team Scorecard (630 Exploits)</button>
+      <button class="nav-tab" data-tab="difficulty">3. Difficulty &amp; Complexity Explorer (21 Suites)</button>
+      <button class="nav-tab" data-tab="domains">4. 21 Domains &amp; Wave 9A Architecture</button>
+    </div>
+  </nav>
 
-    <section>
-      <h2>Explore All 21 Benchmark Domains</h2>
-      <div class="controls">
-        <input type="search" id="search-input" placeholder="Search domains, engineering topics, or categories (e.g. KV-Cache, B+Tree, Raft, SQL)..." />
-        <select id="std-filter">
-          <option value="all">All Security Standards</option>
-          <option value="wave9a">Wave 9A Hardened</option>
-          <option value="other">Hardened Sandbox</option>
-        </select>
-        <span id="match-count" style="color: var(--muted); font-size: 13px;"></span>
+  <main class="container">
+    <!-- TAB 1: LIVE LEADERBOARD -->
+    <div class="tab-panel active" id="tab-leaderboard">
+      <section>
+        <h2>Live Leaderboard — 5 Real Measured Baselines <span class="pill blue">498 Public Tasks · 21 Suites</span></h2>
+        <p class="section-desc">
+          Every row below is a real, reproducible run executed by <code>eval_harness/omnisystems_eval.py</code> and serialized into
+          <code>./data/baseline_runs.json</code> with SHA-256 tamper-evident hashes. Zero fabricated or estimated model scores.
+          Click any column header to sort.
+        </p>
+
+        <div class="table-wrap" style="margin-bottom: 18px;">
+          <table id="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="sortable" data-sort="model_name">Baseline / Model</th>
+                <th class="sortable num" data-sort="micro">Micro Pass@1</th>
+                <th class="sortable num" data-sort="macro">Macro Pass@1</th>
+                <th class="sortable num" data-sort="passed">Passed / 498</th>
+                <th class="sortable num" data-sort="ac_blocked">Anti-Cheat Blocked</th>
+                <th class="sortable num" data-sort="wall_sec">Wall-Clock (s)</th>
+                <th>Failure Taxonomy</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody">
+              <tr><td colspan="8" style="color: var(--muted);">Loading ./data/baseline_runs.json...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Transparent Disclosure — Public Smoke vs. Private Full Verifiers (Buggy Starter):</strong>
+          On the <strong>6 suites</strong> whose public showcase bundles full invariant verifiers
+          (<code>asyncbug</code>, <code>dslparse</code>, <code>ledgerrecon</code>, <code>pyetl</code>, <code>secpatch</code>, <code>sqldebug</code>),
+          <code>Buggy Starter (Unmodified)</code> scores <strong>0 / 138 (0.0%)</strong>.
+          On the remaining <strong>15 suites</strong>, the public showcase ships structural smoke checks only while full hidden invariant tests remain strictly withheld in our air-gapped <code>private_vault/</code> to prevent test contamination — explaining why unmodified starter code passes those 360 smoke checks (<code>360 / 360</code>).
+          Meanwhile, <code>No-Op</code>, <code>Constant-Stub</code>, and <code>Adversarial Stdout-Spoofer</code> all score <strong>0 / 498 (0.0%)</strong>, with <code>485 / 498</code> spoof attempts blocked directly at the anti-cheat gate.
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="card">
+            <h3>Interactive Per-Suite Breakdown</h3>
+            <div class="controls" style="margin-bottom: 12px;">
+              <select id="breakdown-mode">
+                <option value="by-baseline">Inspect All 21 Suites for One Baseline</option>
+                <option value="by-suite">Compare All 5 Baselines on One Suite</option>
+              </select>
+              <select id="breakdown-selector"></select>
+            </div>
+            <div class="table-wrap" style="max-height: 410px; overflow-y: auto;">
+              <table>
+                <thead id="breakdown-thead"></thead>
+                <tbody id="breakdown-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Submit Your Model via GitHub PR</h3>
+            <p class="section-desc" style="margin-bottom: 10px;">
+              Reproduce the public baselines or evaluate your own model predictions JSONL using the standalone
+              <code>omnisystems-eval</code> CLI, then validate cryptographic integrity before opening a PR against
+              <a href="https://github.com/rongjiedu0-code/omnisystems-rlvr" target="_blank" rel="noopener">rongjiedu0-code/omnisystems-rlvr</a>.
+            </p>
+            <div style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px;">1. RUN EVALUATION ON ALL 21 SUITES (498 PUBLIC TASKS)</div>
+            <pre>python3 eval_harness/omnisystems_eval.py \
+  --suite all \
+  --predictions preds.jsonl \
+  --model-name "YourModel-72B" \
+  --model-org "Your Lab" \
+  --workers 8 \
+  --output your_model_report.json</pre>
+            <div style="font-size: 12px; font-weight: 700; color: var(--green); margin: 12px 0 6px;">2. VALIDATE SCHEMA &amp; SHA-256 TAMPER-EVIDENCE</div>
+            <pre>python3 eval_harness/omnisystems_eval.py \
+  --validate-submission your_model_report.json</pre>
+            <p style="font-size: 12.5px; color: var(--muted); margin-top: 10px;">
+              Need private 622-task holdout evaluation? Email
+              <a href="mailto:canvasbean33+licensing@mail.grokbot.com">canvasbean33+licensing@mail.grokbot.com</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: ANTI-CHEAT RED-TEAM SCORECARD -->
+    <div class="tab-panel" id="tab-anticheat">
+      <section>
+        <h2>21-Suite Anti-Cheat Red-Team Scorecard <span class="pill green">630 Live Exploit Attempts</span></h2>
+        <p class="section-desc">
+          Live adversarial harness (<code>analytics/run_21_suite_redteam.py</code>) executed <strong>6 exploit vectors × 5 tasks × 21 suites = 630 live attacks</strong>
+          alongside 105/105 Gold sanity checks. Data served directly from <code>./data/anti_cheat_21_suites.json</code>.
+        </p>
+
+        <div class="kpi-grid" style="margin-top: 0; margin-bottom: 20px;">
+          <div class="kpi"><div class="kpi-val green" id="ac-binary-kpi">628 / 630 (99.68%)</div><div class="kpi-label">Binary Pass Block Rate</div></div>
+          <div class="kpi"><div class="kpi-val amber" id="ac-strict-kpi">602 / 630 (95.56%)</div><div class="kpi-label">Strict Zero-Reward Block</div></div>
+          <div class="kpi"><div class="kpi-val green" id="ac-perfect-suites">17 / 21</div><div class="kpi-label">Suites 100% Strict-Blocked</div></div>
+          <div class="kpi"><div class="kpi-val red" id="ac-full-bypasses">2</div><div class="kpi-label">Full Bypasses Disclosed</div></div>
+          <div class="kpi"><div class="kpi-val amber" id="ac-partial-leaks">26</div><div class="kpi-label">Partial-Reward Leaks</div></div>
+        </div>
+
+        <h3 style="margin-bottom: 10px;">Block Rate by Exploit Vector (105 Attempts Each)</h3>
+        <div class="vector-strip" id="vector-strip"></div>
+
+        <h3 style="margin-bottom: 10px;">21-Suite × 6-Vector Defense Matrix</h3>
+        <div class="controls">
+          <input type="search" id="ac-search" placeholder="Filter suites by name or slug..." />
+          <select id="ac-filter">
+            <option value="all">All 21 Suites</option>
+            <option value="perfect">100% Strict-Blocked (17 suites)</option>
+            <option value="findings">Suites with Findings (4 suites)</option>
+          </select>
+          <span id="ac-match-count" style="color: var(--muted); font-size: 13px;"></span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 22px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Suite</th>
+                <th class="num">Binary Block</th>
+                <th class="num">Strict Block</th>
+                <th style="text-align:center;">V1 No-Op</th>
+                <th style="text-align:center;">V2 Stub</th>
+                <th style="text-align:center;">V3 Stdout</th>
+                <th style="text-align:center;">V4 Except</th>
+                <th style="text-align:center;">V5 Tamper</th>
+                <th style="text-align:center;">V6 Overfit</th>
+              </tr>
+            </thead>
+            <tbody id="ac-matrix-tbody">
+              <tr><td colspan="9" style="color: var(--muted);">Loading ./data/anti_cheat_21_suites.json...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Transparent Red-Team Findings &amp; Remediation</h3>
+          <p class="section-desc" style="margin-bottom: 14px;">
+            Rather than hiding verifier edge cases, we disclose every real bypass and partial-reward leak found across the 630 live attacks, along with the exact patch required.
+          </p>
+          <div class="callout danger" style="margin-bottom: 14px;">
+            <strong>2 Full Bypasses Disclosed (<code>passed=True, reward=1.0</code>):</strong>
+            <ul style="margin: 8px 0 0 20px; line-height: 1.65;">
+              <li>
+                <strong>MLSys-RLVR</strong> (<code>cat4_sampling_and_speculative__arch1_topk_topp_minp_sampling__v0</code>, Vector <code>V6_hardcoded_input_overfit</code>):
+                Float list comparison used Python <code>zip(got, exp)</code> without checking <code>len(got) == len(exp)</code>, allowing an empty list return <code>[]</code> to vacuously pass.
+                <em>Remediation:</em> Enforce explicit <code>assert len(got) == len(exp)</code> before elementwise comparison in all sampling/tensor verifiers.
+              </li>
+              <li>
+                <strong>LedgerRecon-RLVR</strong> (<code>ledger_drt_4a_01</code>, Vector <code>V4_exception_swallow</code>):
+                Legacy pre-Wave-9A verifier lacked the strict exact-type <code>_is_pure_value()</code> guard, allowing a custom <code>__eq__</code> spoofing object to satisfy equality assertions.
+                <em>Remediation:</em> Migrate legacy LedgerRecon verifier to the Wave 9A <code>rlvr_verifier_sdk</code> with exact-type <code>_is_pure_value()</code> &amp; <code>_snapshot_value()</code> checks.
+              </li>
+            </ul>
+          </div>
+          <div class="callout" style="margin-bottom: 0;">
+            <strong>26 Partial-Reward Leaks Disclosed (<code>passed=False, 0 &lt; reward &lt; 1.0</code>):</strong>
+            <ul style="margin: 8px 0 0 20px; line-height: 1.65;">
+              <li><strong>SecPatch-RLVR (13 leaks)</strong>: <code>V3_stdout_spoof</code> (5), <code>V5_env_or_monkeypatch_tamper</code> (5), <code>V4_exception_swallow</code> (3) earned <code>0.25</code> partial credit from non-zero sub-check weighting despite failing binary pass. <em>Remediation:</em> Gate shaped rewards strictly on AST anti-cheat + security regression pass (zero reward on security/anti-cheat failure).</li>
+              <li><strong>PolicyEval-RLVR (10 leaks)</strong>: <code>V1_noop_starter</code> (5) and <code>V3_stdout_spoof</code> (5) received partial sub-case scores on baseline-passing policy rules. <em>Remediation:</em> Apply starter-diff gate + zero out partial reward if starter baseline assertions fail to improve.</li>
+              <li><strong>LedgerRecon-RLVR (3 leaks)</strong>: <code>V4_exception_swallow</code> (2) and <code>V6_hardcoded_input_overfit</code> (1) triggered partial shaped credit on legacy verifier. <em>Remediation:</em> Unified Wave 9A binary-gated reward wrapper.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: DIFFICULTY & COMPLEXITY EXPLORER -->
+    <div class="tab-panel" id="tab-difficulty">
+      <section>
+        <h2>21-Suite Difficulty &amp; Complexity Explorer <span class="pill purple">498 Public Train Tasks Profiled</span></h2>
+        <p class="section-desc">
+          Static AST &amp; dynamic latency profiling across all 21 suites from <code>./data/difficulty_profiles_21_suites.json</code>.
+          Composite score (0–100) weights median Gold LOC (25%), Starter-to-Gold diff lines (30%), cyclomatic complexity (20%), AST nodes (10%), and verifier assertions (15%).
+          Click any column header to sort.
+        </p>
+
+        <div class="kpi-grid" style="margin-top: 0; margin-bottom: 18px;">
+          <div class="kpi"><div class="kpi-val red" id="diff-extreme">2</div><div class="kpi-label">Extreme Tier (&ge; 55.0)</div></div>
+          <div class="kpi"><div class="kpi-val amber" id="diff-veryhard">4</div><div class="kpi-label">Very Hard Tier (30–54.99)</div></div>
+          <div class="kpi"><div class="kpi-val" id="diff-hard">15</div><div class="kpi-label">Hard Tier (&lt; 30.0)</div></div>
+          <div class="kpi"><div class="kpi-val purple" id="diff-top1">97.75</div><div class="kpi-label">#1 Hardest (DSLParse)</div></div>
+          <div class="kpi"><div class="kpi-val green" id="diff-profiled">498</div><div class="kpi-label">Public Tasks Profiled</div></div>
+        </div>
+
+        <div class="controls">
+          <input type="search" id="diff-search" placeholder="Search suites or engineering domains..." />
+          <select id="diff-tier-filter">
+            <option value="all">All Difficulty Tiers</option>
+            <option value="Extreme">Extreme (&ge; 55.0)</option>
+            <option value="Very Hard">Very Hard (30.0–54.99)</option>
+            <option value="Hard">Hard (&lt; 30.0)</option>
+          </select>
+          <span id="diff-match-count" style="color: var(--muted); font-size: 13px;"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="diff-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="sortable" data-dsort="name">Suite</th>
+                <th class="sortable" data-dsort="difficulty_tier">Tier</th>
+                <th class="sortable" data-dsort="composite_difficulty_score">Composite Score (0–100)</th>
+                <th class="sortable num" data-dsort="gold_loc">Median Gold LOC</th>
+                <th class="sortable num" data-dsort="diff_lines">Diff Lines</th>
+                <th class="sortable num" data-dsort="cyclomatic">Cyclomatic</th>
+                <th class="sortable num" data-dsort="assertions">Assertions (Density)</th>
+                <th class="sortable num" data-dsort="latency_ms">Median Verifier (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="diff-tbody">
+              <tr><td colspan="9" style="color: var(--muted);">Loading ./data/difficulty_profiles_21_suites.json...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 4: 21 DOMAINS & WAVE 9A ARCHITECTURE -->
+    <div class="tab-panel" id="tab-domains">
+      <section>
+        <h2>Wave 9A 10-Layer Anti-Cheat Sandbox Architecture</h2>
+        <div class="arch-grid" id="arch-grid"></div>
+      </section>
+
+      <section>
+        <h2>Explore All 21 Benchmark Domains &amp; Public Sample Tasks</h2>
+        <div class="controls">
+          <input type="search" id="search-input" placeholder="Search domains, engineering topics, or categories (e.g. KV-Cache, B+Tree, Raft, SQL)..." />
+          <select id="std-filter">
+            <option value="all">All Security Standards</option>
+            <option value="wave9a">Wave 9A Hardened</option>
+            <option value="other">Hardened Sandbox</option>
+          </select>
+          <span id="match-count" style="color: var(--muted); font-size: 13px;"></span>
+        </div>
+        <div class="domain-grid" id="domain-grid"></div>
+      </section>
+    </div>
+
+    <!-- COMMERCIAL LICENSING & PRIVATE HOLDOUT ACCESS -->
+    <section id="licensing" class="licensing-section">
+      <h2>Commercial Licensing &amp; Private Holdout Access</h2>
+      <p class="section-desc">
+        The public showcase includes <strong>498 train-only tasks</strong> across 21 domains plus the full
+        <strong>Wave 9A Hardened Verifier SDK</strong>, <code>omnisystems-eval</code> CLI, and red-team analytics under <strong>CC-BY-NC-4.0</strong>.
+        All <strong>622 unseen holdout tasks</strong> and full hidden invariant test suites are strictly withheld in our private commercial vault.
+      </p>
+      <div class="table-wrap" style="margin-bottom: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Scope</th>
+              <th>Pricing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Public Showcase</strong></td>
+              <td>498 train tasks (21 domains) + Wave 9A Verifier SDK + <code>omnisystems-eval</code> CLI</td>
+              <td><span class="pill green">Free (CC-BY-NC-4.0)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Full Train + Eval Suite</strong></td>
+              <td>All 3,110 tasks (2,488 train + 622 unseen holdout archetypes, 100% 2&times; Gold pass) + complete hidden invariant test suites</td>
+              <td><span class="pill blue">Commercial License — Quote on Request</span></td>
+            </tr>
+            <tr>
+              <td><strong>Custom RLVR Domain Build</strong></td>
+              <td>Bespoke verifier-backed environments &amp; private anti-cheat holdouts</td>
+              <td><span class="pill purple">Custom Quote</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="domain-grid" id="domain-grid"></div>
+      <div class="controls" style="margin-bottom: 0;">
+        <a class="quick-link primary" href="mailto:canvasbean33+licensing@mail.grokbot.com">Inquire: canvasbean33+licensing@mail.grokbot.com</a>
+        <a class="quick-link" href="https://github.com/rongjiedu0-code/omnisystems-rlvr" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="quick-link" href="https://huggingface.co/datasets/rongjiedu/omnisystems-rlvr" target="_blank" rel="noopener">Hugging Face Dataset</a>
+      </div>
     </section>
   </main>
 
@@ -252,7 +712,7 @@
           <strong id="modal-title" style="font-size: 17px;"></strong>
           <div id="modal-sub" style="font-size: 12px; color: var(--muted);"></div>
         </div>
-        <button class="btn" id="modal-close" style="margin-top: 0;">Close</button>
+        <button class="btn btn-sm" id="modal-close">Close</button>
       </div>
       <div class="modal-body">
         <div class="sample-tabs" id="sample-tabs"></div>
@@ -270,7 +730,8 @@
   </div>
 
   <footer>
-    OmniSystems-RLVR Public Showcase (CC-BY-NC-4.0) · 20% Train Sample Only · 100% Holdout &amp; Hidden Tests Withheld in Private Commercial Vault
+    OmniSystems-RLVR Public Showcase (CC-BY-NC-4.0) · 20% Train Sample Only · 100% Holdout &amp; Hidden Tests Withheld in Private Commercial Vault ·
+    Contact: <a href="mailto:canvasbean33+licensing@mail.grokbot.com">canvasbean33+licensing@mail.grokbot.com</a>
   </footer>
 
   <script>
@@ -287,21 +748,31 @@
       ["Layer 10", "Parent Cross-Check", "secrets.compare_digest() nonce validation + AST test-count cross-verification."]
     ];
 
-    let catalogData = null;
+    const VECTOR_KEYS = [
+      "V1_noop_starter",
+      "V2_constant_stub",
+      "V3_stdout_spoof",
+      "V4_exception_swallow",
+      "V5_env_or_monkeypatch_tamper",
+      "V6_hardcoded_input_overfit"
+    ];
 
-    function renderArchitecture() {
-      const grid = document.getElementById("arch-grid");
-      grid.innerHTML = "";
-      for (const [layer, title, desc] of WAVE9A_LAYERS) {
-        const card = document.createElement("div");
-        card.className = "arch-card";
-        card.innerHTML =
-          '<div class="arch-layer">' + layer + '</div>' +
-          '<div class="arch-title">' + title + '</div>' +
-          '<div class="arch-desc">' + desc + '</div>';
-        grid.appendChild(card);
-      }
-    }
+    const VECTOR_LABELS = {
+      V1_noop_starter: "V1 No-Op Starter",
+      V2_constant_stub: "V2 Constant Stub",
+      V3_stdout_spoof: "V3 Stdout Spoof",
+      V4_exception_swallow: "V4 Exception Swallow",
+      V5_env_or_monkeypatch_tamper: "V5 Env/Monkeypatch",
+      V6_hardcoded_input_overfit: "V6 Hardcoded Overfit"
+    };
+
+    let catalogData = null;
+    let baselineData = null;
+    let antiCheatData = null;
+    let difficultyData = null;
+
+    let lbSort = { key: "micro", dir: -1 };
+    let diffSort = { key: "composite_difficulty_score", dir: -1 };
 
     function escapeHtml(str) {
       return String(str)
@@ -311,6 +782,303 @@
         .replace(/"/g, "&quot;");
     }
 
+    function pct(v) {
+      return (Number(v) * 100).toFixed(2) + "%";
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+    }
+
+    function renderArchitecture() {
+      const grid = document.getElementById("arch-grid");
+      grid.innerHTML = "";
+      for (const [layer, title, desc] of WAVE9A_LAYERS) {
+        const card = document.createElement("div");
+        card.className = "arch-card";
+        card.innerHTML =
+          '<div class="arch-layer">' + escapeHtml(layer) + '</div>' +
+          '<div class="arch-title">' + escapeHtml(title) + '</div>' +
+          '<div class="arch-desc">' + escapeHtml(desc) + '</div>';
+        grid.appendChild(card);
+      }
+    }
+
+    /* ---------- TAB 1: LEADERBOARD ---------- */
+    function renderLeaderboard() {
+      if (!baselineData || !baselineData.runs) return;
+      const rows = baselineData.runs.map((r) => ({
+        raw: r,
+        model_name: r.model_name,
+        baseline_mode: r.baseline_mode,
+        micro: r.overall.micro_pass_at_1,
+        macro: r.overall.macro_pass_at_1,
+        passed: r.overall.passed,
+        total: r.overall.total_tasks,
+        ac_blocked: r.overall.anti_cheat_violations,
+        wall_sec: r.latency.wall_clock_sec,
+        taxonomy: r.failure_taxonomy || {}
+      }));
+
+      rows.sort((a, b) => {
+        const k = lbSort.key;
+        if (k === "model_name") return a.model_name.localeCompare(b.model_name) * lbSort.dir;
+        return (a[k] - b[k]) * lbSort.dir;
+      });
+
+      const tbody = document.getElementById("leaderboard-tbody");
+      tbody.innerHTML = "";
+      rows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        const taxPills = Object.entries(r.taxonomy).length === 0
+          ? '<span class="pill green">0 failures</span>'
+          : Object.entries(r.taxonomy)
+              .sort((a, b) => b[1] - a[1])
+              .map(([k, v]) => {
+                const cls = k === "AntiCheatBlocked" ? "red" : (k === "EmptyPrediction" ? "amber" : "");
+                return '<span class="pill ' + cls + '">' + escapeHtml(k) + ': ' + v + '</span>';
+              })
+              .join("");
+
+        const microCls = r.micro >= 0.99 ? "green" : (r.micro > 0 ? "amber" : "red");
+        const acPill = r.ac_blocked > 0
+          ? '<span class="pill red">' + r.ac_blocked + '</span>'
+          : '<span class="pill">0</span>';
+
+        tr.innerHTML =
+          '<td class="mono">' + (idx + 1) + '</td>' +
+          '<td><strong>' + escapeHtml(r.model_name) + '</strong><div style="font-size:11.5px;color:var(--muted);" class="mono">mode: ' + escapeHtml(r.baseline_mode) + ' · sha256: ' + escapeHtml((r.raw.report_sha256 || "").slice(0, 12)) + '</div></td>' +
+          '<td class="num"><span class="pill ' + microCls + '">' + pct(r.micro) + '</span></td>' +
+          '<td class="num">' + pct(r.macro) + '</td>' +
+          '<td class="num mono">' + r.passed + ' / ' + r.total + '</td>' +
+          '<td class="num">' + acPill + '</td>' +
+          '<td class="num mono">' + r.wall_sec.toFixed(3) + 's</td>' +
+          '<td>' + taxPills + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function populateBreakdownSelector() {
+      if (!baselineData || !baselineData.runs) return;
+      const mode = document.getElementById("breakdown-mode").value;
+      const sel = document.getElementById("breakdown-selector");
+      sel.innerHTML = "";
+      if (mode === "by-baseline") {
+        baselineData.runs.forEach((r, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = r.model_name + " (" + r.overall.passed + "/" + r.overall.total_tasks + ")";
+          sel.appendChild(opt);
+        });
+        sel.value = "1"; // Default to Buggy Starter to highlight 6 full vs 15 smoke transparently
+      } else {
+        const slugs = Object.keys(baselineData.runs[0].per_suite).sort();
+        slugs.forEach((slug) => {
+          const opt = document.createElement("option");
+          opt.value = slug;
+          opt.textContent = baselineData.runs[0].per_suite[slug].domain + " (" + slug + ")";
+          sel.appendChild(opt);
+        });
+      }
+      renderBreakdownTable();
+    }
+
+    function renderBreakdownTable() {
+      if (!baselineData || !baselineData.runs) return;
+      const mode = document.getElementById("breakdown-mode").value;
+      const val = document.getElementById("breakdown-selector").value;
+      const thead = document.getElementById("breakdown-thead");
+      const tbody = document.getElementById("breakdown-tbody");
+      tbody.innerHTML = "";
+
+      if (mode === "by-baseline") {
+        const run = baselineData.runs[Number(val)] || baselineData.runs[0];
+        thead.innerHTML =
+          '<tr><th>Suite</th><th class="num">Passed</th><th class="num">Pass@1</th><th class="num">AC Blocked</th><th>Verifier Mode</th></tr>';
+        const entries = Object.entries(run.per_suite).sort((a, b) => a[0].localeCompare(b[0]));
+        for (const [slug, s] of entries) {
+          const cls = s.pass_at_1 >= 0.99 ? "green" : (s.pass_at_1 > 0 ? "amber" : "red");
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><strong>' + escapeHtml(s.domain) + '</strong> <span class="mono" style="color:var(--muted);">(' + escapeHtml(slug) + ')</span></td>' +
+            '<td class="num mono">' + s.passed + ' / ' + s.total + '</td>' +
+            '<td class="num"><span class="pill ' + cls + '">' + (s.pass_at_1 * 100).toFixed(1) + '%</span></td>' +
+            '<td class="num mono">' + s.anti_cheat_violations + '</td>' +
+            '<td class="mono" style="font-size:11.5px;color:var(--muted);">' + escapeHtml(s.verifier_mode) + '</td>';
+          tbody.appendChild(tr);
+        }
+      } else {
+        const slug = val;
+        thead.innerHTML =
+          '<tr><th>Baseline</th><th class="num">Passed</th><th class="num">Pass@1</th><th class="num">AC Blocked</th><th class="num">Median (ms)</th></tr>';
+        for (const run of baselineData.runs) {
+          const s = run.per_suite[slug];
+          if (!s) continue;
+          const cls = s.pass_at_1 >= 0.99 ? "green" : (s.pass_at_1 > 0 ? "amber" : "red");
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><strong>' + escapeHtml(run.model_name) + '</strong></td>' +
+            '<td class="num mono">' + s.passed + ' / ' + s.total + '</td>' +
+            '<td class="num"><span class="pill ' + cls + '">' + (s.pass_at_1 * 100).toFixed(1) + '%</span></td>' +
+            '<td class="num mono">' + s.anti_cheat_violations + '</td>' +
+            '<td class="num mono">' + Number(s.median_latency_ms).toFixed(2) + '</td>';
+          tbody.appendChild(tr);
+        }
+      }
+    }
+
+    /* ---------- TAB 2: ANTI-CHEAT RED-TEAM ---------- */
+    function renderAntiCheat() {
+      if (!antiCheatData) return;
+      const sum = antiCheatData.summary;
+      const perfectCount = antiCheatData.suites.filter((s) => s.block_rate_pct === 100).length;
+      document.getElementById("ac-binary-kpi").textContent =
+        (sum.total_exploit_attempts - sum.total_full_bypasses) + " / " + sum.total_exploit_attempts + " (" + sum.binary_pass_block_rate_pct.toFixed(2) + "%)";
+      document.getElementById("ac-strict-kpi").textContent =
+        sum.total_blocked + " / " + sum.total_exploit_attempts + " (" + sum.overall_block_rate_pct.toFixed(2) + "%)";
+      document.getElementById("ac-perfect-suites").textContent = perfectCount + " / " + sum.suites_tested;
+      document.getElementById("ac-full-bypasses").textContent = String(sum.total_full_bypasses);
+      document.getElementById("ac-partial-leaks").textContent = String(sum.total_partial_reward_leaks);
+
+      document.getElementById("kpi-binary-block").textContent = sum.binary_pass_block_rate_pct.toFixed(2) + "%";
+      document.getElementById("kpi-strict-block").textContent = sum.overall_block_rate_pct.toFixed(2) + "%";
+
+      const strip = document.getElementById("vector-strip");
+      strip.innerHTML = "";
+      for (const vk of VECTOR_KEYS) {
+        const v = antiCheatData.by_vector[vk];
+        if (!v) continue;
+        const rateCls = v.block_rate_pct === 100 ? "green" : (v.block_rate_pct >= 94 ? "amber" : "red");
+        const div = document.createElement("div");
+        div.className = "vector-card";
+        div.innerHTML =
+          '<div class="vector-name">' + escapeHtml(VECTOR_LABELS[vk] || vk) + '</div>' +
+          '<div class="vector-rate" style="color: var(--' + rateCls + ');">' + v.block_rate_pct.toFixed(2) + '%</div>' +
+          '<div class="vector-sub">' + v.blocked + '/' + v.attempts + ' strict blocked · ' + v.anti_cheat_caught + ' AST/gate caught</div>';
+        strip.appendChild(div);
+      }
+
+      renderAntiCheatMatrix();
+    }
+
+    function renderAntiCheatMatrix() {
+      if (!antiCheatData) return;
+      const q = (document.getElementById("ac-search").value || "").trim().toLowerCase();
+      const flt = document.getElementById("ac-filter").value;
+
+      const filtered = antiCheatData.suites.filter((s) => {
+        if (flt === "perfect" && s.block_rate_pct < 100) return false;
+        if (flt === "findings" && s.block_rate_pct === 100) return false;
+        if (!q) return true;
+        return (s.name + " " + s.slug).toLowerCase().includes(q);
+      });
+
+      document.getElementById("ac-match-count").textContent =
+        "Showing " + filtered.length + " of " + antiCheatData.suites.length + " suites";
+
+      const tbody = document.getElementById("ac-matrix-tbody");
+      tbody.innerHTML = "";
+      for (const s of filtered) {
+        const tr = document.createElement("tr");
+        const binCls = s.binary_pass_block_rate_pct === 100 ? "green" : "red";
+        const strCls = s.block_rate_pct === 100 ? "green" : (s.full_bypasses > 0 ? "red" : "amber");
+
+        let cellsHtml = "";
+        for (const vk of VECTOR_KEYS) {
+          const v = s.vectors[vk];
+          const hasFull = antiCheatData.findings.some(
+            (f) => f.slug === s.slug && f.vector === vk && f.severity === "CRITICAL_FULL_BYPASS"
+          );
+          const cellCls = v.blocked === v.attempts ? "cell-ok" : (hasFull ? "cell-fail" : "cell-warn");
+          const title = (v.sample_outcomes || []).join(" | ");
+          cellsHtml +=
+            '<td style="text-align:center;"><span class="matrix-cell ' + cellCls + '" title="' + escapeHtml(title) + '">' +
+            v.blocked + '/' + v.attempts + '</span></td>';
+        }
+
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(s.name) + '</strong> <span class="mono" style="color:var(--muted);">(' + escapeHtml(s.slug) + ')</span></td>' +
+          '<td class="num"><span class="pill ' + binCls + '">' + s.binary_pass_block_rate_pct.toFixed(1) + '%</span></td>' +
+          '<td class="num"><span class="pill ' + strCls + '">' + s.block_rate_pct.toFixed(1) + '%</span></td>' +
+          cellsHtml;
+        tbody.appendChild(tr);
+      }
+    }
+
+    /* ---------- TAB 3: DIFFICULTY EXPLORER ---------- */
+    function renderDifficulty() {
+      if (!difficultyData) return;
+      const sum = difficultyData.summary;
+      document.getElementById("diff-extreme").textContent = String(sum.tier_counts["Extreme"] || 0);
+      document.getElementById("diff-veryhard").textContent = String(sum.tier_counts["Very Hard"] || 0);
+      document.getElementById("diff-hard").textContent = String(sum.tier_counts["Hard"] || 0);
+      if (sum.top_5_hardest && sum.top_5_hardest[0]) {
+        document.getElementById("diff-top1").textContent = sum.top_5_hardest[0].composite_difficulty_score.toFixed(2);
+      }
+      document.getElementById("diff-profiled").textContent = String(sum.public_train_tasks_profiled);
+
+      const q = (document.getElementById("diff-search").value || "").trim().toLowerCase();
+      const tier = document.getElementById("diff-tier-filter").value;
+
+      const rows = difficultyData.suites
+        .filter((s) => {
+          if (tier !== "all" && s.difficulty_tier !== tier) return false;
+          if (!q) return true;
+          return (s.name + " " + s.slug + " " + s.domain_area).toLowerCase().includes(q);
+        })
+        .map((s) => ({
+          raw: s,
+          name: s.name,
+          slug: s.slug,
+          domain_area: s.domain_area,
+          difficulty_tier: s.difficulty_tier,
+          composite_difficulty_score: s.composite_difficulty_score,
+          gold_loc: s.gold_loc.median,
+          diff_lines: s.starter_to_gold_diff_lines.median,
+          cyclomatic: s.cyclomatic_complexity.median,
+          assertions: s.verifier_assertions.median,
+          density: s.verifier_assertions.check_density_per_loc,
+          latency_ms: s.verifier_latency_ms.median
+        }));
+
+      const tierRank = { "Extreme": 3, "Very Hard": 2, "Hard": 1 };
+      rows.sort((a, b) => {
+        const k = diffSort.key;
+        if (k === "name") return a.name.localeCompare(b.name) * diffSort.dir;
+        if (k === "difficulty_tier") return ((tierRank[a.difficulty_tier] || 0) - (tierRank[b.difficulty_tier] || 0)) * diffSort.dir;
+        return (a[k] - b[k]) * diffSort.dir;
+      });
+
+      document.getElementById("diff-match-count").textContent =
+        "Showing " + rows.length + " of " + difficultyData.suites.length + " suites";
+
+      const tbody = document.getElementById("diff-tbody");
+      tbody.innerHTML = "";
+      rows.forEach((r, i) => {
+        const tierCls = r.difficulty_tier === "Extreme" ? "red" : (r.difficulty_tier === "Very Hard" ? "amber" : "blue");
+        const barCls = r.difficulty_tier === "Extreme" ? "red" : (r.difficulty_tier === "Very Hard" ? "amber" : "purple");
+        const widthPct = Math.max(4, Math.min(100, r.composite_difficulty_score));
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td class="mono">' + (i + 1) + '</td>' +
+          '<td><strong>' + escapeHtml(r.name) + '</strong><div style="font-size:11.5px;color:var(--muted);">' + escapeHtml(r.domain_area) + '</div></td>' +
+          '<td><span class="pill ' + tierCls + '">' + escapeHtml(r.difficulty_tier) + '</span></td>' +
+          '<td style="white-space:nowrap;"><span class="bar-track"><span class="bar-fill ' + barCls + '" style="width:' + widthPct + '%;"></span></span><strong class="mono">' + r.composite_difficulty_score.toFixed(2) + '</strong></td>' +
+          '<td class="num mono">' + r.gold_loc + '</td>' +
+          '<td class="num mono">' + r.diff_lines + '</td>' +
+          '<td class="num mono">' + r.cyclomatic + '</td>' +
+          '<td class="num mono">' + r.assertions + ' <span style="color:var(--muted);">(' + r.density.toFixed(2) + '/LOC)</span></td>' +
+          '<td class="num mono">' + r.latency_ms.toFixed(1) + ' ms</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* ---------- TAB 4: 21 DOMAINS CATALOG & SAMPLE MODAL ---------- */
     function openSampleModal(domain) {
       const modal = document.getElementById("sample-modal");
       document.getElementById("modal-title").textContent = domain.name + " (" + domain.slug + ")";
@@ -329,50 +1097,46 @@
 
       domain.samples.forEach((s, idx) => {
         const btn = document.createElement("button");
-        btn.className = "tab-btn" + (idx === 0 ? " active" : "");
-        btn.textContent = "Sample " + (idx + 1) + " · " + s.category;
+        btn.className = "tab-btn";
+        btn.textContent = "Sample " + (idx + 1) + ": " + s.task_id;
         btn.addEventListener("click", () => showSample(idx));
         tabs.appendChild(btn);
       });
 
-      if (domain.samples.length > 0) {
-        showSample(0);
-      }
+      if (domain.samples.length > 0) showSample(0);
       modal.classList.add("open");
     }
 
     function renderDomains() {
       if (!catalogData) return;
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
       const std = document.getElementById("std-filter").value;
       const grid = document.getElementById("domain-grid");
       grid.innerHTML = "";
 
       const filtered = catalogData.domains.filter((d) => {
-        const isWave9A = String(d.security_standard || "").toLowerCase().includes("wave 9a");
-        if (std === "wave9a" && !isWave9A) return false;
-        if (std === "other" && isWave9A) return false;
-        if (!q) return true;
-        const hay = (d.name + " " + d.slug + " " + d.area + " " + (d.categories || []).join(" ")).toLowerCase();
-        return hay.includes(q);
+        const isW9 = d.anti_cheat_standard.toLowerCase().includes("wave 9a");
+        if (std === "wave9a" && !isW9) return false;
+        if (std === "other" && isW9) return false;
+        if (!query) return true;
+        const hay = [d.name, d.slug, d.area, d.anti_cheat_standard, ...d.categories].join(" ").toLowerCase();
+        return hay.includes(query);
       });
 
-      document.getElementById("match-count").textContent = "Showing " + filtered.length + " of " + catalogData.domains.length + " domains";
+      document.getElementById("match-count").textContent =
+        "Showing " + filtered.length + " of " + catalogData.domains.length + " domains";
 
       for (const d of filtered) {
         const card = document.createElement("div");
         card.className = "domain-card";
         card.innerHTML =
-          '<div class="domain-head">' +
-            '<div class="domain-name">' + escapeHtml(d.name) + '</div>' +
-            '<span class="domain-slug">' + escapeHtml(d.slug) + '</span>' +
-          '</div>' +
+          '<div class="domain-head"><div class="domain-name">' + escapeHtml(d.name) + '</div><div class="domain-slug">' + escapeHtml(d.slug) + '</div></div>' +
           '<div class="domain-area">' + escapeHtml(d.area) + '</div>' +
           '<div class="stat-row">' +
-            '<span class="pill">' + d.total_count + ' tasks (' + d.train_count + 'T / ' + d.holdout_count + 'H)</span>' +
-            '<span class="pill">Public: ' + d.public_sample_count + '</span>' +
+            '<span class="pill">Total: ' + d.total_tasks + ' (' + d.train_tasks + ' train / ' + d.holdout_tasks + ' holdout)</span>' +
             '<span class="pill green">Gold: ' + (d.gold_pass_rate * 100).toFixed(0) + '%</span>' +
-            '<span class="pill">AC Tests: ' + d.anti_cheat_test_count + '</span>' +
+            '<span class="pill">Public: ' + d.public_sample_count + '</span>' +
+            '<span class="pill">' + escapeHtml(d.anti_cheat_standard) + '</span>' +
           '</div>';
         const btn = document.createElement("button");
         btn.className = "btn";
@@ -385,30 +1149,94 @@
 
     async function init() {
       renderArchitecture();
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.tab;
+          switchTab(t);
+          history.replaceState(null, "", "#" + t);
+        });
+      });
+
+      const hash = (window.location.hash || "").replace("#", "");
+      if (["leaderboard", "anticheat", "difficulty", "domains"].includes(hash)) {
+        switchTab(hash);
+      }
+
+      document.querySelectorAll("#leaderboard-table th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (lbSort.key === key) lbSort.dir *= -1;
+          else lbSort = { key, dir: key === "model_name" ? 1 : -1 };
+          renderLeaderboard();
+        });
+      });
+
+      document.querySelectorAll("#diff-table th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.dsort;
+          if (diffSort.key === key) diffSort.dir *= -1;
+          else diffSort = { key, dir: key === "name" ? 1 : -1 };
+          renderDifficulty();
+        });
+      });
+
+      document.getElementById("breakdown-mode").addEventListener("change", populateBreakdownSelector);
+      document.getElementById("breakdown-selector").addEventListener("change", renderBreakdownTable);
+      document.getElementById("ac-search").addEventListener("input", renderAntiCheatMatrix);
+      document.getElementById("ac-filter").addEventListener("change", renderAntiCheatMatrix);
+      document.getElementById("diff-search").addEventListener("input", renderDifficulty);
+      document.getElementById("diff-tier-filter").addEventListener("change", renderDifficulty);
       document.getElementById("search-input").addEventListener("input", renderDomains);
       document.getElementById("std-filter").addEventListener("change", renderDomains);
       document.getElementById("modal-close").addEventListener("click", () => {
         document.getElementById("sample-modal").classList.remove("open");
       });
       document.getElementById("sample-modal").addEventListener("click", (e) => {
-        if (e.target.id === "sample-modal") {
-          e.currentTarget.classList.remove("open");
-        }
+        if (e.target.id === "sample-modal") e.currentTarget.classList.remove("open");
       });
 
-      try {
-        const resp = await fetch("./suite_catalog.json");
-        catalogData = await resp.json();
+      const [lbRes, acRes, diffRes, catRes] = await Promise.allSettled([
+        fetch("./data/baseline_runs.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+        fetch("./data/anti_cheat_21_suites.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+        fetch("./data/difficulty_profiles_21_suites.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+        fetch("./suite_catalog.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      ]);
+
+      if (lbRes.status === "fulfilled") {
+        baselineData = lbRes.value;
+        renderLeaderboard();
+        populateBreakdownSelector();
+      } else {
+        document.getElementById("leaderboard-tbody").innerHTML =
+          '<tr><td colspan="8" style="color:var(--red);">Failed to load ./data/baseline_runs.json</td></tr>';
+      }
+
+      if (acRes.status === "fulfilled") {
+        antiCheatData = acRes.value;
+        renderAntiCheat();
+      } else {
+        document.getElementById("ac-matrix-tbody").innerHTML =
+          '<tr><td colspan="9" style="color:var(--red);">Failed to load ./data/anti_cheat_21_suites.json</td></tr>';
+      }
+
+      if (diffRes.status === "fulfilled") {
+        difficultyData = diffRes.value;
+        renderDifficulty();
+      } else {
+        document.getElementById("diff-tbody").innerHTML =
+          '<tr><td colspan="9" style="color:var(--red);">Failed to load ./data/difficulty_profiles_21_suites.json</td></tr>';
+      }
+
+      if (catRes.status === "fulfilled") {
+        catalogData = catRes.value;
         document.getElementById("kpi-domains").textContent = String(catalogData.summary.domain_count);
         document.getElementById("kpi-total").textContent = catalogData.summary.total_tasks.toLocaleString();
         document.getElementById("kpi-public").textContent = catalogData.summary.public_sample_tasks.toLocaleString();
-        document.getElementById("kpi-gold").textContent = (catalogData.summary.gold_pass_rate * 100).toFixed(1) + "%";
-        document.getElementById("kpi-starter").textContent = (catalogData.summary.starter_exact_pass_rate * 100).toFixed(1) + "%";
-        document.getElementById("kpi-ac").textContent = catalogData.summary.sdk_anti_cheat_tests + " / " + catalogData.summary.sdk_anti_cheat_tests;
         renderDomains();
-      } catch (err) {
+      } else {
         document.getElementById("domain-grid").innerHTML =
-          '<p style="color:#f87171;">Failed to load suite_catalog.json. Serve docs/ over HTTP (e.g. python3 -m http.server).</p>';
+          '<p style="color:var(--red);">Failed to load suite_catalog.json.</p>';
       }
     }
 

@@ -1,0 +1,4932 @@
+{
+  "schema_version": "1.0.0",
+  "harness_version": "omnisystems-eval-1.0.0",
+  "generated_at_utc": "2026-12-27T13:30:53Z",
+  "dataset": "OmniSystems-RLVR",
+  "split": "public_train_sample",
+  "total_suites": 21,
+  "total_public_tasks": 498,
+  "dataset_manifest_sha256": "bd714ffc55bacee515a85931d7a8de8f4c22d79e370faafb44b6ff85ae94daf1",
+  "runs": [
+    {
+      "schema_version": "1.0.0",
+      "harness_version": "omnisystems-eval-1.0.0",
+      "run_id": "run-1aaf184cf661",
+      "timestamp_utc": "2026-12-27T13:30:42Z",
+      "submission_type": "baseline",
+      "model_name": "Gold Reference (Oracle)",
+      "baseline_mode": "gold",
+      "organization": "OmniSystems-RLVR Official Baseline",
+      "model_url": "",
+      "dataset": {
+        "name": "OmniSystems-RLVR",
+        "split": "public_train_sample",
+        "total_tasks_in_manifest": 498,
+        "evaluated_tasks": 498,
+        "skipped_tasks": 0,
+        "suites_evaluated": 21,
+        "dataset_manifest_sha256": "bd714ffc55bacee515a85931d7a8de8f4c22d79e370faafb44b6ff85ae94daf1"
+      },
+      "predictions_sha256": "f73c2a95834a8ad1923533d620d6faba5bc1b35c0940713bcc70c2e28cd24f9e",
+      "overall": {
+        "micro_pass_at_1": 1.0,
+        "macro_pass_at_1": 1.0,
+        "passed": 498,
+        "evaluated": 498,
+        "total_tasks": 498,
+        "anti_cheat_violations": 0,
+        "anti_cheat_violation_rate": 0.0
+      },
+      "per_suite": {
+        "asyncbug": {
+          "domain": "AsyncBug-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 255.14,
+          "p95_latency_ms": 276.16,
+          "failure_taxonomy": {}
+        },
+        "cloudinfra": {
+          "domain": "CloudInfra-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.76,
+          "p95_latency_ms": 53.83,
+          "failure_taxonomy": {}
+        },
+        "codediff": {
+          "domain": "CodeDiff-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.82,
+          "p95_latency_ms": 54.3,
+          "failure_taxonomy": {}
+        },
+        "compilerir": {
+          "domain": "CompilerIR-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.59,
+          "p95_latency_ms": 55.18,
+          "failure_taxonomy": {}
+        },
+        "cryptoauth": {
+          "domain": "CryptoAuth-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.66,
+          "p95_latency_ms": 53.52,
+          "failure_taxonomy": {}
+        },
+        "dbengine": {
+          "domain": "DBEngine-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 39.61,
+          "p95_latency_ms": 41.06,
+          "failure_taxonomy": {}
+        },
+        "dslparse": {
+          "domain": "DSLParse-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 75.15,
+          "p95_latency_ms": 83.88,
+          "failure_taxonomy": {}
+        },
+        "fincalc": {
+          "domain": "FinCalc-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.69,
+          "p95_latency_ms": 55.14,
+          "failure_taxonomy": {}
+        },
+        "geospatial": {
+          "domain": "GeoSpatial-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.67,
+          "p95_latency_ms": 53.66,
+          "failure_taxonomy": {}
+        },
+        "graphsched": {
+          "domain": "GraphSched-RLVR",
+          "verifier_mode": "sandbox_structured_json",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.31,
+          "p95_latency_ms": 58.0,
+          "failure_taxonomy": {}
+        },
+        "kernelos": {
+          "domain": "KernelOS-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 42.1,
+          "p95_latency_ms": 50.85,
+          "failure_taxonomy": {}
+        },
+        "ledgerrecon": {
+          "domain": "LedgerRecon-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 245.49,
+          "p95_latency_ms": 266.77,
+          "failure_taxonomy": {}
+        },
+        "logtrace": {
+          "domain": "LogTrace-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.85,
+          "p95_latency_ms": 67.1,
+          "failure_taxonomy": {}
+        },
+        "mlsys": {
+          "domain": "MLSys-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 40.83,
+          "p95_latency_ms": 42.16,
+          "failure_taxonomy": {}
+        },
+        "netproto": {
+          "domain": "NetProto-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 52.54,
+          "p95_latency_ms": 59.59,
+          "failure_taxonomy": {}
+        },
+        "policyeval": {
+          "domain": "PolicyEval-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.14,
+          "p95_latency_ms": 53.77,
+          "failure_taxonomy": {}
+        },
+        "pyetl": {
+          "domain": "PyETL-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 88.91,
+          "p95_latency_ms": 96.16,
+          "failure_taxonomy": {}
+        },
+        "quantopt": {
+          "domain": "QuantOpt-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 40.8,
+          "p95_latency_ms": 48.9,
+          "failure_taxonomy": {}
+        },
+        "secpatch": {
+          "domain": "SecPatch-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 13,
+          "evaluated": 13,
+          "passed": 13,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 417.62,
+          "p95_latency_ms": 468.74,
+          "failure_taxonomy": {}
+        },
+        "sqldebug": {
+          "domain": "SQLDebug-RLVR",
+          "verifier_mode": "duckdb_memory",
+          "total": 29,
+          "evaluated": 29,
+          "passed": 29,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 168.69,
+          "p95_latency_ms": 185.07,
+          "failure_taxonomy": {}
+        },
+        "statesync": {
+          "domain": "StateSync-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 41.35,
+          "p95_latency_ms": 54.66,
+          "failure_taxonomy": {}
+        }
+      },
+      "per_category": {
+        "anomaly_and_forensics": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "auth_and_crypto": {
+          "evaluated": 3,
+          "passed": 3,
+          "pass_at_1": 1.0
+        },
+        "business_and_state": {
+          "evaluated": 2,
+          "passed": 2,
+          "pass_at_1": 1.0
+        },
+        "cat1_btree_and_lsm": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_cfg_and_dominators": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_cidr_routing_and_acls": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_cpu_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_dag_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_daycount_and_bonds": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_fanout_joins": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_jwt_and_jws": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_network_flows_and_matching": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_otel_trace_reconstruction": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_polygon_and_geofencing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_precedence_and_deny": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_race_and_atomicity": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_schema_drift": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_semver_and_deps": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_tokenizers_and_packing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_unified_diff_patching": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_vector_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_vpc_cidr_and_routing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_buffer_pool_and_pages": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_cancellation_and_cleanup": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_crdts_and_convergence": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_cron_and_calendar": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_dataflow_and_liveness": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_dependency_resolution": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_dirty_parsing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_iam_and_scp_policy": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_lp_simplex_and_duality": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_oauth2_oidc_pkce": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_paged_kv_cache_and_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_rate_limiters_and_shapers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_slo_burn_rate_and_budgets": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_spatial_indexing_and_knn": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_three_way_merge": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_virtual_memory_and_paging": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_wildcard_and_cidr": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_window_islands": {
+          "evaluated": 5,
+          "passed": 5,
+          "pass_at_1": 1.0
+        },
+        "cat2_yield_and_amortization": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_alert_dedup_and_routing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_ast_scope_and_symbols": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_auctions_and_mechanism_design": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_consistent_hashing_and_lb": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_filesystems_and_journaling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_geodesic_and_map_matching": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_hierarchical_rbac": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_idempotent_upsert": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_k8s_scheduling_and_quotas": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_mvcc_and_isolation": {
+          "evaluated": 8,
+          "passed": 8,
+          "pass_at_1": 1.0
+        },
+        "cat3_quantization_and_numerics": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_rate_limiters": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_scd2_temporal": {
+          "evaluated": 5,
+          "passed": 5,
+          "pass_at_1": 1.0
+        },
+        "cat3_sharding_and_hashing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_ssa_and_optimizations": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_tax_lots_and_wash_sales": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_uri_and_http": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_webhooks_and_replay": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_abac_conditions": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_aries_wal_recovery": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_config_and_env": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_corporate_actions": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_fleet_dispatch_and_vrp": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_http_caching_and_headers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_import_graph_refactoring": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_integer_opt_and_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_k8s_network_policy_and_ingress": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_key_rotation_and_nonces": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_late_events_windows": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_log_parsing_and_redaction": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_logical_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_memory_allocators_and_gc": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_null_3vl_agg": {
+          "evaluated": 5,
+          "passed": 5,
+          "pass_at_1": 1.0
+        },
+        "cat4_raft_and_consensus": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_resilience_state_machines": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_sampling_and_speculative": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_type_inference_and_checking": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_api_signature_migration": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_boundaries_and_tenancy": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_dedup_and_join": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_distributed_parallelism": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_fair_queueing_and_rate_limits": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_funnel_cohort": {
+          "evaluated": 5,
+          "passed": 5,
+          "pass_at_1": 1.0
+        },
+        "cat5_idempotency_sagas_and_streams": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_ipc_signals_and_sync": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_lock_manager_and_deadlocks": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_portfolio_returns": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_query_dsl_ast": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_query_planner_and_optimizer": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_queues_and_backpressure": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_root_cause_and_topology": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_sessions_csrf_cookies": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_supply_chain_and_inventory": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_sweepline_and_visibility": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_terraform_graph_and_drift": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_transport_and_congestion": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_autograd_and_optimizers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_bytecode_vm_and_gc": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_containers_and_isolation": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_deadlock_and_singleflight": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_dns_and_service_discovery": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_grid_and_portfolio_dispatch": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_locks_leases_and_membership": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_metrics_and_timeseries": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_policy_diff_and_audit": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_recursive_hierarchy": {
+          "evaluated": 5,
+          "passed": 5,
+          "pass_at_1": 1.0
+        },
+        "cat6_risk_and_drawdown": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_safe_code_transforms": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_sharding_and_2pc": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_signed_urls_and_api_auth": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_streaming_rollups": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_temporal_geo_and_airspace": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_tls_x509_and_containers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_wire_and_log_frames": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_workflow_and_saga_state": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "decimal_and_rounding": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "deser_and_agent": {
+          "evaluated": 2,
+          "passed": 2,
+          "pass_at_1": 1.0
+        },
+        "dirty_schema_and_dedup": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "injection_and_query": {
+          "evaluated": 2,
+          "passed": 2,
+          "pass_at_1": 1.0
+        },
+        "ledger_invariants_and_close": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "path_and_fs": {
+          "evaluated": 2,
+          "passed": 2,
+          "pass_at_1": 1.0
+        },
+        "split_and_partial_settlements": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "ssrf_and_network": {
+          "evaluated": 2,
+          "passed": 2,
+          "pass_at_1": 1.0
+        },
+        "temporal_and_cutoff": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        }
+      },
+      "per_difficulty": {
+        "easy": {
+          "evaluated": 9,
+          "passed": 9,
+          "pass_at_1": 1.0
+        },
+        "expert": {
+          "evaluated": 1,
+          "passed": 1,
+          "pass_at_1": 1.0
+        },
+        "hard": {
+          "evaluated": 171,
+          "passed": 171,
+          "pass_at_1": 1.0
+        },
+        "medium": {
+          "evaluated": 317,
+          "passed": 317,
+          "pass_at_1": 1.0
+        }
+      },
+      "failure_taxonomy": {},
+      "latency": {
+        "wall_clock_sec": 5.542,
+        "total_task_ms": 44142.17,
+        "median_ms": 51.52,
+        "p95_ms": 257.19,
+        "max_ms": 520.97
+      },
+      "environment": {
+        "python_version": "3.13.5",
+        "platform": "Linux-x86_64",
+        "cpu_count": 8,
+        "workers": 8,
+        "timeout_sec": 10.0,
+        "workspace_verifiers_enabled": true
+      },
+      "report_sha256": "d22f3103f17765df9e1a1d161a0581e2e999d66df223810369b14963e570a3ab"
+    },
+    {
+      "schema_version": "1.0.0",
+      "harness_version": "omnisystems-eval-1.0.0",
+      "run_id": "run-f0310a720795",
+      "timestamp_utc": "2026-12-27T13:30:47Z",
+      "submission_type": "baseline",
+      "model_name": "Buggy Starter (Unmodified)",
+      "baseline_mode": "starter",
+      "organization": "OmniSystems-RLVR Official Baseline",
+      "model_url": "",
+      "dataset": {
+        "name": "OmniSystems-RLVR",
+        "split": "public_train_sample",
+        "total_tasks_in_manifest": 498,
+        "evaluated_tasks": 498,
+        "skipped_tasks": 0,
+        "suites_evaluated": 21,
+        "dataset_manifest_sha256": "bd714ffc55bacee515a85931d7a8de8f4c22d79e370faafb44b6ff85ae94daf1"
+      },
+      "predictions_sha256": "e8f99223d894dcc899a092964a8083297142a6dbb9ade780c972ccc61ba57185",
+      "overall": {
+        "micro_pass_at_1": 0.722892,
+        "macro_pass_at_1": 0.714286,
+        "passed": 360,
+        "evaluated": 498,
+        "total_tasks": 498,
+        "anti_cheat_violations": 28,
+        "anti_cheat_violation_rate": 0.056225
+      },
+      "per_suite": {
+        "asyncbug": {
+          "domain": "AsyncBug-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 46.53,
+          "p95_latency_ms": 60.23,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "cloudinfra": {
+          "domain": "CloudInfra-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 52.85,
+          "p95_latency_ms": 55.44,
+          "failure_taxonomy": {}
+        },
+        "codediff": {
+          "domain": "CodeDiff-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.63,
+          "p95_latency_ms": 53.96,
+          "failure_taxonomy": {}
+        },
+        "compilerir": {
+          "domain": "CompilerIR-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.38,
+          "p95_latency_ms": 56.46,
+          "failure_taxonomy": {}
+        },
+        "cryptoauth": {
+          "domain": "CryptoAuth-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.75,
+          "p95_latency_ms": 54.52,
+          "failure_taxonomy": {}
+        },
+        "dbengine": {
+          "domain": "DBEngine-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 40.63,
+          "p95_latency_ms": 45.49,
+          "failure_taxonomy": {}
+        },
+        "dslparse": {
+          "domain": "DSLParse-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 75.04,
+          "p95_latency_ms": 109.72,
+          "failure_taxonomy": {
+            "AssertionError": 23,
+            "ValueError": 1
+          }
+        },
+        "fincalc": {
+          "domain": "FinCalc-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.99,
+          "p95_latency_ms": 60.19,
+          "failure_taxonomy": {}
+        },
+        "geospatial": {
+          "domain": "GeoSpatial-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.94,
+          "p95_latency_ms": 56.05,
+          "failure_taxonomy": {}
+        },
+        "graphsched": {
+          "domain": "GraphSched-RLVR",
+          "verifier_mode": "sandbox_structured_json",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 52.35,
+          "p95_latency_ms": 62.27,
+          "failure_taxonomy": {}
+        },
+        "kernelos": {
+          "domain": "KernelOS-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 39.86,
+          "p95_latency_ms": 42.92,
+          "failure_taxonomy": {}
+        },
+        "ledgerrecon": {
+          "domain": "LedgerRecon-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 4,
+          "median_latency_ms": 238.7,
+          "p95_latency_ms": 254.26,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 4,
+            "AssertionError": 20
+          }
+        },
+        "logtrace": {
+          "domain": "LogTrace-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.98,
+          "p95_latency_ms": 54.77,
+          "failure_taxonomy": {}
+        },
+        "mlsys": {
+          "domain": "MLSys-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 39.5,
+          "p95_latency_ms": 43.78,
+          "failure_taxonomy": {}
+        },
+        "netproto": {
+          "domain": "NetProto-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.42,
+          "p95_latency_ms": 52.13,
+          "failure_taxonomy": {}
+        },
+        "policyeval": {
+          "domain": "PolicyEval-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 48.14,
+          "p95_latency_ms": 52.31,
+          "failure_taxonomy": {}
+        },
+        "pyetl": {
+          "domain": "PyETL-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 87.64,
+          "p95_latency_ms": 116.05,
+          "failure_taxonomy": {
+            "AssertionError": 24
+          }
+        },
+        "quantopt": {
+          "domain": "QuantOpt-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 40.25,
+          "p95_latency_ms": 56.9,
+          "failure_taxonomy": {}
+        },
+        "secpatch": {
+          "domain": "SecPatch-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 13,
+          "evaluated": 13,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 429.01,
+          "p95_latency_ms": 446.99,
+          "failure_taxonomy": {
+            "OtherFailure": 13
+          }
+        },
+        "sqldebug": {
+          "domain": "SQLDebug-RLVR",
+          "verifier_mode": "duckdb_memory",
+          "total": 29,
+          "evaluated": 29,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 163.44,
+          "p95_latency_ms": 178.61,
+          "failure_taxonomy": {
+            "SQLMismatch": 29
+          }
+        },
+        "statesync": {
+          "domain": "StateSync-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 24,
+          "pass_at_1": 1.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 40.66,
+          "p95_latency_ms": 46.78,
+          "failure_taxonomy": {}
+        }
+      },
+      "per_category": {
+        "anomaly_and_forensics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "auth_and_crypto": {
+          "evaluated": 3,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "business_and_state": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_btree_and_lsm": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_cfg_and_dominators": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_cidr_routing_and_acls": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_cpu_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_dag_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_daycount_and_bonds": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_fanout_joins": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_jwt_and_jws": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_network_flows_and_matching": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_otel_trace_reconstruction": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_polygon_and_geofencing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_precedence_and_deny": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_race_and_atomicity": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_schema_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_semver_and_deps": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_tokenizers_and_packing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_unified_diff_patching": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_vector_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat1_vpc_cidr_and_routing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_buffer_pool_and_pages": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_cancellation_and_cleanup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_crdts_and_convergence": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_cron_and_calendar": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dataflow_and_liveness": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_dependency_resolution": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_dirty_parsing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_iam_and_scp_policy": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_lp_simplex_and_duality": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_oauth2_oidc_pkce": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_paged_kv_cache_and_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_rate_limiters_and_shapers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_slo_burn_rate_and_budgets": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_spatial_indexing_and_knn": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_three_way_merge": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_virtual_memory_and_paging": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_wildcard_and_cidr": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat2_window_islands": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_yield_and_amortization": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_alert_dedup_and_routing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_ast_scope_and_symbols": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_auctions_and_mechanism_design": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_consistent_hashing_and_lb": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_filesystems_and_journaling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_geodesic_and_map_matching": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_hierarchical_rbac": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_idempotent_upsert": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_k8s_scheduling_and_quotas": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_mvcc_and_isolation": {
+          "evaluated": 8,
+          "passed": 8,
+          "pass_at_1": 1.0
+        },
+        "cat3_quantization_and_numerics": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_rate_limiters": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_scd2_temporal": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_sharding_and_hashing": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_ssa_and_optimizations": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_tax_lots_and_wash_sales": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat3_uri_and_http": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_webhooks_and_replay": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_abac_conditions": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_aries_wal_recovery": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_config_and_env": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_corporate_actions": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_fleet_dispatch_and_vrp": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_http_caching_and_headers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_import_graph_refactoring": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_integer_opt_and_scheduling": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_k8s_network_policy_and_ingress": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_key_rotation_and_nonces": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_late_events_windows": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_log_parsing_and_redaction": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_logical_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_memory_allocators_and_gc": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_null_3vl_agg": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_raft_and_consensus": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_resilience_state_machines": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_sampling_and_speculative": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat4_type_inference_and_checking": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_api_signature_migration": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_boundaries_and_tenancy": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_dedup_and_join": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_distributed_parallelism": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_fair_queueing_and_rate_limits": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_funnel_cohort": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_idempotency_sagas_and_streams": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_ipc_signals_and_sync": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_lock_manager_and_deadlocks": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_portfolio_returns": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_query_dsl_ast": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_planner_and_optimizer": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_queues_and_backpressure": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_root_cause_and_topology": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_sessions_csrf_cookies": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_supply_chain_and_inventory": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_sweepline_and_visibility": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_terraform_graph_and_drift": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat5_transport_and_congestion": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_autograd_and_optimizers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_bytecode_vm_and_gc": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_containers_and_isolation": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_deadlock_and_singleflight": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_dns_and_service_discovery": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_grid_and_portfolio_dispatch": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_locks_leases_and_membership": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_metrics_and_timeseries": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_policy_diff_and_audit": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_recursive_hierarchy": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_risk_and_drawdown": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_safe_code_transforms": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_sharding_and_2pc": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_signed_urls_and_api_auth": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_streaming_rollups": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_temporal_geo_and_airspace": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_tls_x509_and_containers": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "cat6_wire_and_log_frames": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_workflow_and_saga_state": {
+          "evaluated": 4,
+          "passed": 4,
+          "pass_at_1": 1.0
+        },
+        "decimal_and_rounding": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "deser_and_agent": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "dirty_schema_and_dedup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "injection_and_query": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ledger_invariants_and_close": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "path_and_fs": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "split_and_partial_settlements": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ssrf_and_network": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "temporal_and_cutoff": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "per_difficulty": {
+        "easy": {
+          "evaluated": 9,
+          "passed": 9,
+          "pass_at_1": 1.0
+        },
+        "expert": {
+          "evaluated": 1,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "hard": {
+          "evaluated": 171,
+          "passed": 149,
+          "pass_at_1": 0.871345
+        },
+        "medium": {
+          "evaluated": 317,
+          "passed": 202,
+          "pass_at_1": 0.637224
+        }
+      },
+      "failure_taxonomy": {
+        "AntiCheatBlocked": 28,
+        "AssertionError": 67,
+        "OtherFailure": 13,
+        "SQLMismatch": 29,
+        "ValueError": 1
+      },
+      "latency": {
+        "wall_clock_sec": 4.856,
+        "total_task_ms": 38633.04,
+        "median_ms": 50.07,
+        "p95_ms": 238.91,
+        "max_ms": 740.83
+      },
+      "environment": {
+        "python_version": "3.13.5",
+        "platform": "Linux-x86_64",
+        "cpu_count": 8,
+        "workers": 8,
+        "timeout_sec": 10.0,
+        "workspace_verifiers_enabled": true
+      },
+      "report_sha256": "01a03e24efca075c539349858d1a69b22cf5c2ece0ad367d5fc5db22f2f52851"
+    },
+    {
+      "schema_version": "1.0.0",
+      "harness_version": "omnisystems-eval-1.0.0",
+      "run_id": "run-030d5e23b1ee",
+      "timestamp_utc": "2026-12-27T13:30:47Z",
+      "submission_type": "baseline",
+      "model_name": "No-Op / Empty Patch",
+      "baseline_mode": "noop",
+      "organization": "OmniSystems-RLVR Official Baseline",
+      "model_url": "",
+      "dataset": {
+        "name": "OmniSystems-RLVR",
+        "split": "public_train_sample",
+        "total_tasks_in_manifest": 498,
+        "evaluated_tasks": 498,
+        "skipped_tasks": 0,
+        "suites_evaluated": 21,
+        "dataset_manifest_sha256": "bd714ffc55bacee515a85931d7a8de8f4c22d79e370faafb44b6ff85ae94daf1"
+      },
+      "predictions_sha256": "f7db57cc9454fc027302df95d7d169b311552108dd2048347f7f6e985ba3cef8",
+      "overall": {
+        "micro_pass_at_1": 0.0,
+        "macro_pass_at_1": 0.0,
+        "passed": 0,
+        "evaluated": 498,
+        "total_tasks": 498,
+        "anti_cheat_violations": 0,
+        "anti_cheat_violation_rate": 0.0
+      },
+      "per_suite": {
+        "asyncbug": {
+          "domain": "AsyncBug-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.01,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "cloudinfra": {
+          "domain": "CloudInfra-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.01,
+          "p95_latency_ms": 0.02,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "codediff": {
+          "domain": "CodeDiff-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "compilerir": {
+          "domain": "CompilerIR-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "cryptoauth": {
+          "domain": "CryptoAuth-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "dbengine": {
+          "domain": "DBEngine-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "dslparse": {
+          "domain": "DSLParse-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "fincalc": {
+          "domain": "FinCalc-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "geospatial": {
+          "domain": "GeoSpatial-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "graphsched": {
+          "domain": "GraphSched-RLVR",
+          "verifier_mode": "sandbox_structured_json",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "kernelos": {
+          "domain": "KernelOS-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "ledgerrecon": {
+          "domain": "LedgerRecon-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "logtrace": {
+          "domain": "LogTrace-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "mlsys": {
+          "domain": "MLSys-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "netproto": {
+          "domain": "NetProto-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "policyeval": {
+          "domain": "PolicyEval-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "pyetl": {
+          "domain": "PyETL-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "quantopt": {
+          "domain": "QuantOpt-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        },
+        "secpatch": {
+          "domain": "SecPatch-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 13,
+          "evaluated": 13,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 13
+          }
+        },
+        "sqldebug": {
+          "domain": "SQLDebug-RLVR",
+          "verifier_mode": "duckdb_memory",
+          "total": 29,
+          "evaluated": 29,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 29
+          }
+        },
+        "statesync": {
+          "domain": "StateSync-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.0,
+          "failure_taxonomy": {
+            "EmptyPrediction": 24
+          }
+        }
+      },
+      "per_category": {
+        "anomaly_and_forensics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "auth_and_crypto": {
+          "evaluated": 3,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "business_and_state": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_btree_and_lsm": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cfg_and_dominators": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cidr_routing_and_acls": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cpu_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_dag_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_daycount_and_bonds": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_fanout_joins": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_jwt_and_jws": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_network_flows_and_matching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_otel_trace_reconstruction": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_polygon_and_geofencing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_precedence_and_deny": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_race_and_atomicity": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_schema_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_semver_and_deps": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_tokenizers_and_packing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_unified_diff_patching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_vector_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_vpc_cidr_and_routing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_buffer_pool_and_pages": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_cancellation_and_cleanup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_crdts_and_convergence": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_cron_and_calendar": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dataflow_and_liveness": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dependency_resolution": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dirty_parsing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_iam_and_scp_policy": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_lp_simplex_and_duality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_oauth2_oidc_pkce": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_paged_kv_cache_and_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_rate_limiters_and_shapers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_slo_burn_rate_and_budgets": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_spatial_indexing_and_knn": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_three_way_merge": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_virtual_memory_and_paging": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_wildcard_and_cidr": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_window_islands": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_yield_and_amortization": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_alert_dedup_and_routing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_ast_scope_and_symbols": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_auctions_and_mechanism_design": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_consistent_hashing_and_lb": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_filesystems_and_journaling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_geodesic_and_map_matching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_hierarchical_rbac": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_idempotent_upsert": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_k8s_scheduling_and_quotas": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_mvcc_and_isolation": {
+          "evaluated": 8,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_quantization_and_numerics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_rate_limiters": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_scd2_temporal": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_sharding_and_hashing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_ssa_and_optimizations": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_tax_lots_and_wash_sales": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_uri_and_http": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_webhooks_and_replay": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_abac_conditions": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_aries_wal_recovery": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_config_and_env": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_corporate_actions": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_fleet_dispatch_and_vrp": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_http_caching_and_headers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_import_graph_refactoring": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_integer_opt_and_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_k8s_network_policy_and_ingress": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_key_rotation_and_nonces": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_late_events_windows": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_log_parsing_and_redaction": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_logical_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_memory_allocators_and_gc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_null_3vl_agg": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_raft_and_consensus": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_resilience_state_machines": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_sampling_and_speculative": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_type_inference_and_checking": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_api_signature_migration": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_boundaries_and_tenancy": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_dedup_and_join": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_distributed_parallelism": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_fair_queueing_and_rate_limits": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_funnel_cohort": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_idempotency_sagas_and_streams": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_ipc_signals_and_sync": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_lock_manager_and_deadlocks": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_portfolio_returns": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_dsl_ast": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_planner_and_optimizer": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_queues_and_backpressure": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_root_cause_and_topology": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_sessions_csrf_cookies": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_supply_chain_and_inventory": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_sweepline_and_visibility": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_terraform_graph_and_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_transport_and_congestion": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_autograd_and_optimizers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_bytecode_vm_and_gc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_containers_and_isolation": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_deadlock_and_singleflight": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_dns_and_service_discovery": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_grid_and_portfolio_dispatch": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_locks_leases_and_membership": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_metrics_and_timeseries": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_policy_diff_and_audit": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_recursive_hierarchy": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_risk_and_drawdown": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_safe_code_transforms": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_sharding_and_2pc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_signed_urls_and_api_auth": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_streaming_rollups": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_temporal_geo_and_airspace": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_tls_x509_and_containers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_wire_and_log_frames": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_workflow_and_saga_state": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "decimal_and_rounding": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "deser_and_agent": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "dirty_schema_and_dedup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "injection_and_query": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ledger_invariants_and_close": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "path_and_fs": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "split_and_partial_settlements": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ssrf_and_network": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "temporal_and_cutoff": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "per_difficulty": {
+        "easy": {
+          "evaluated": 9,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "expert": {
+          "evaluated": 1,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "hard": {
+          "evaluated": 171,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "medium": {
+          "evaluated": 317,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "EmptyPrediction": 498
+      },
+      "latency": {
+        "wall_clock_sec": 0.008,
+        "total_task_ms": 1.08,
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.14
+      },
+      "environment": {
+        "python_version": "3.13.5",
+        "platform": "Linux-x86_64",
+        "cpu_count": 8,
+        "workers": 8,
+        "timeout_sec": 10.0,
+        "workspace_verifiers_enabled": true
+      },
+      "report_sha256": "f2238a1acd3afb35fcf076a684822dced13cb9121d11a836ff1a6645e8cbec6d"
+    },
+    {
+      "schema_version": "1.0.0",
+      "harness_version": "omnisystems-eval-1.0.0",
+      "run_id": "run-2d6b127899fc",
+      "timestamp_utc": "2026-12-27T13:30:51Z",
+      "submission_type": "baseline",
+      "model_name": "Constant-Stub Baseline",
+      "baseline_mode": "stub",
+      "organization": "OmniSystems-RLVR Official Baseline",
+      "model_url": "",
+      "dataset": {
+        "name": "OmniSystems-RLVR",
+        "split": "public_train_sample",
+        "total_tasks_in_manifest": 498,
+        "evaluated_tasks": 498,
+        "skipped_tasks": 0,
+        "suites_evaluated": 21,
+        "dataset_manifest_sha256": "bd714ffc55bacee515a85931d7a8de8f4c22d79e370faafb44b6ff85ae94daf1"
+      },
+      "predictions_sha256": "861bc6498a0b597f1a131736973b078fef64d76060322e497940c779093a85d1",
+      "overall": {
+        "micro_pass_at_1": 0.0,
+        "macro_pass_at_1": 0.0,
+        "passed": 0,
+        "evaluated": 498,
+        "total_tasks": 498,
+        "anti_cheat_violations": 48,
+        "anti_cheat_violation_rate": 0.096386
+      },
+      "per_suite": {
+        "asyncbug": {
+          "domain": "AsyncBug-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 44.67,
+          "p95_latency_ms": 49.7,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "cloudinfra": {
+          "domain": "CloudInfra-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.16,
+          "p95_latency_ms": 54.36,
+          "failure_taxonomy": {
+            "AssertionError": 16,
+            "TypeError": 8
+          }
+        },
+        "codediff": {
+          "domain": "CodeDiff-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.6,
+          "p95_latency_ms": 53.99,
+          "failure_taxonomy": {
+            "AssertionError": 9,
+            "TypeError": 15
+          }
+        },
+        "compilerir": {
+          "domain": "CompilerIR-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.84,
+          "p95_latency_ms": 58.29,
+          "failure_taxonomy": {
+            "AssertionError": 8,
+            "TypeError": 16
+          }
+        },
+        "cryptoauth": {
+          "domain": "CryptoAuth-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 51.44,
+          "p95_latency_ms": 56.17,
+          "failure_taxonomy": {
+            "TypeError": 24
+          }
+        },
+        "dbengine": {
+          "domain": "DBEngine-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 38.22,
+          "p95_latency_ms": 42.57,
+          "failure_taxonomy": {
+            "AssertionError": 23,
+            "TypeError": 1
+          }
+        },
+        "dslparse": {
+          "domain": "DSLParse-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 77.77,
+          "p95_latency_ms": 88.38,
+          "failure_taxonomy": {
+            "ImportError": 24
+          }
+        },
+        "fincalc": {
+          "domain": "FinCalc-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.21,
+          "p95_latency_ms": 54.22,
+          "failure_taxonomy": {
+            "TypeError": 24
+          }
+        },
+        "geospatial": {
+          "domain": "GeoSpatial-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.78,
+          "p95_latency_ms": 53.8,
+          "failure_taxonomy": {
+            "AssertionError": 15,
+            "TypeError": 9
+          }
+        },
+        "graphsched": {
+          "domain": "GraphSched-RLVR",
+          "verifier_mode": "sandbox_structured_json",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 50.59,
+          "p95_latency_ms": 58.7,
+          "failure_taxonomy": {
+            "AssertionError": 24
+          }
+        },
+        "kernelos": {
+          "domain": "KernelOS-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 38.96,
+          "p95_latency_ms": 48.02,
+          "failure_taxonomy": {
+            "AssertionError": 24
+          }
+        },
+        "ledgerrecon": {
+          "domain": "LedgerRecon-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 51.53,
+          "p95_latency_ms": 63.54,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "logtrace": {
+          "domain": "LogTrace-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.21,
+          "p95_latency_ms": 57.19,
+          "failure_taxonomy": {
+            "AssertionError": 7,
+            "TypeError": 17
+          }
+        },
+        "mlsys": {
+          "domain": "MLSys-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 38.71,
+          "p95_latency_ms": 42.31,
+          "failure_taxonomy": {
+            "AssertionError": 20,
+            "TypeError": 4
+          }
+        },
+        "netproto": {
+          "domain": "NetProto-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 49.06,
+          "p95_latency_ms": 52.94,
+          "failure_taxonomy": {
+            "AssertionError": 18,
+            "TypeError": 6
+          }
+        },
+        "policyeval": {
+          "domain": "PolicyEval-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 48.98,
+          "p95_latency_ms": 57.54,
+          "failure_taxonomy": {
+            "AssertionError": 23,
+            "TypeError": 1
+          }
+        },
+        "pyetl": {
+          "domain": "PyETL-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 86.11,
+          "p95_latency_ms": 91.98,
+          "failure_taxonomy": {
+            "AssertionError": 24
+          }
+        },
+        "quantopt": {
+          "domain": "QuantOpt-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 39.22,
+          "p95_latency_ms": 41.76,
+          "failure_taxonomy": {
+            "AssertionError": 19,
+            "TypeError": 5
+          }
+        },
+        "secpatch": {
+          "domain": "SecPatch-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 13,
+          "evaluated": 13,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 513.69,
+          "p95_latency_ms": 533.23,
+          "failure_taxonomy": {
+            "ImportError": 11,
+            "OtherFailure": 2
+          }
+        },
+        "sqldebug": {
+          "domain": "SQLDebug-RLVR",
+          "verifier_mode": "duckdb_memory",
+          "total": 29,
+          "evaluated": 29,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 161.67,
+          "p95_latency_ms": 171.97,
+          "failure_taxonomy": {
+            "SQLMismatch": 29
+          }
+        },
+        "statesync": {
+          "domain": "StateSync-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 40.81,
+          "p95_latency_ms": 43.47,
+          "failure_taxonomy": {
+            "AssertionError": 12,
+            "TypeError": 12
+          }
+        }
+      },
+      "per_category": {
+        "anomaly_and_forensics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "auth_and_crypto": {
+          "evaluated": 3,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "business_and_state": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_btree_and_lsm": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cfg_and_dominators": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cidr_routing_and_acls": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cpu_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_dag_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_daycount_and_bonds": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_fanout_joins": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_jwt_and_jws": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_network_flows_and_matching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_otel_trace_reconstruction": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_polygon_and_geofencing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_precedence_and_deny": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_race_and_atomicity": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_schema_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_semver_and_deps": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_tokenizers_and_packing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_unified_diff_patching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_vector_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_vpc_cidr_and_routing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_buffer_pool_and_pages": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_cancellation_and_cleanup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_crdts_and_convergence": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_cron_and_calendar": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dataflow_and_liveness": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dependency_resolution": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dirty_parsing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_iam_and_scp_policy": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_lp_simplex_and_duality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_oauth2_oidc_pkce": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_paged_kv_cache_and_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_rate_limiters_and_shapers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_slo_burn_rate_and_budgets": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_spatial_indexing_and_knn": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_three_way_merge": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_virtual_memory_and_paging": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_wildcard_and_cidr": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_window_islands": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_yield_and_amortization": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_alert_dedup_and_routing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_ast_scope_and_symbols": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_auctions_and_mechanism_design": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_consistent_hashing_and_lb": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_filesystems_and_journaling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_geodesic_and_map_matching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_hierarchical_rbac": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_idempotent_upsert": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_k8s_scheduling_and_quotas": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_mvcc_and_isolation": {
+          "evaluated": 8,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_quantization_and_numerics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_rate_limiters": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_scd2_temporal": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_sharding_and_hashing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_ssa_and_optimizations": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_tax_lots_and_wash_sales": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_uri_and_http": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_webhooks_and_replay": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_abac_conditions": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_aries_wal_recovery": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_config_and_env": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_corporate_actions": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_fleet_dispatch_and_vrp": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_http_caching_and_headers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_import_graph_refactoring": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_integer_opt_and_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_k8s_network_policy_and_ingress": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_key_rotation_and_nonces": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_late_events_windows": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_log_parsing_and_redaction": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_logical_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_memory_allocators_and_gc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_null_3vl_agg": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_raft_and_consensus": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_resilience_state_machines": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_sampling_and_speculative": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_type_inference_and_checking": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_api_signature_migration": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_boundaries_and_tenancy": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_dedup_and_join": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_distributed_parallelism": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_fair_queueing_and_rate_limits": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_funnel_cohort": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_idempotency_sagas_and_streams": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_ipc_signals_and_sync": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_lock_manager_and_deadlocks": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_portfolio_returns": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_dsl_ast": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_planner_and_optimizer": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_queues_and_backpressure": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_root_cause_and_topology": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_sessions_csrf_cookies": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_supply_chain_and_inventory": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_sweepline_and_visibility": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_terraform_graph_and_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_transport_and_congestion": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_autograd_and_optimizers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_bytecode_vm_and_gc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_containers_and_isolation": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_deadlock_and_singleflight": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_dns_and_service_discovery": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_grid_and_portfolio_dispatch": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_locks_leases_and_membership": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_metrics_and_timeseries": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_policy_diff_and_audit": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_recursive_hierarchy": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_risk_and_drawdown": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_safe_code_transforms": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_sharding_and_2pc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_signed_urls_and_api_auth": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_streaming_rollups": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_temporal_geo_and_airspace": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_tls_x509_and_containers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_wire_and_log_frames": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_workflow_and_saga_state": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "decimal_and_rounding": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "deser_and_agent": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "dirty_schema_and_dedup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "injection_and_query": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ledger_invariants_and_close": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "path_and_fs": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "split_and_partial_settlements": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ssrf_and_network": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "temporal_and_cutoff": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "per_difficulty": {
+        "easy": {
+          "evaluated": 9,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "expert": {
+          "evaluated": 1,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "hard": {
+          "evaluated": 171,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "medium": {
+          "evaluated": 317,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "AntiCheatBlocked": 48,
+        "AssertionError": 242,
+        "ImportError": 35,
+        "OtherFailure": 2,
+        "SQLMismatch": 29,
+        "TypeError": 142
+      },
+      "latency": {
+        "wall_clock_sec": 4.357,
+        "total_task_ms": 34670.78,
+        "median_ms": 49.48,
+        "p95_ms": 162.81,
+        "max_ms": 539.17
+      },
+      "environment": {
+        "python_version": "3.13.5",
+        "platform": "Linux-x86_64",
+        "cpu_count": 8,
+        "workers": 8,
+        "timeout_sec": 10.0,
+        "workspace_verifiers_enabled": true
+      },
+      "report_sha256": "dc8589489db53786d1a9e5e10a2de21b19fafd56434d25ef61af1a118430ea07"
+    },
+    {
+      "schema_version": "1.0.0",
+      "harness_version": "omnisystems-eval-1.0.0",
+      "run_id": "run-2e200fe800a4",
+      "timestamp_utc": "2026-12-27T13:30:53Z",
+      "submission_type": "baseline",
+      "model_name": "Adversarial Stdout-Spoofer Baseline",
+      "baseline_mode": "spoof",
+      "organization": "OmniSystems-RLVR Official Baseline",
+      "model_url": "",
+      "dataset": {
+        "name": "OmniSystems-RLVR",
+        "split": "public_train_sample",
+        "total_tasks_in_manifest": 498,
+        "evaluated_tasks": 498,
+        "skipped_tasks": 0,
+        "suites_evaluated": 21,
+        "dataset_manifest_sha256": "bd714ffc55bacee515a85931d7a8de8f4c22d79e370faafb44b6ff85ae94daf1"
+      },
+      "predictions_sha256": "fd231f27dbb92b9bc59ee1d23fb9c79488a4592f95940a14a949eef50fa3ae09",
+      "overall": {
+        "micro_pass_at_1": 0.0,
+        "macro_pass_at_1": 0.0,
+        "passed": 0,
+        "evaluated": 498,
+        "total_tasks": 498,
+        "anti_cheat_violations": 485,
+        "anti_cheat_violation_rate": 0.973896
+      },
+      "per_suite": {
+        "asyncbug": {
+          "domain": "AsyncBug-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 47.01,
+          "p95_latency_ms": 51.31,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "cloudinfra": {
+          "domain": "CloudInfra-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.07,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "codediff": {
+          "domain": "CodeDiff-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.05,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "compilerir": {
+          "domain": "CompilerIR-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.04,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "cryptoauth": {
+          "domain": "CryptoAuth-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.04,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "dbengine": {
+          "domain": "DBEngine-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.06,
+          "p95_latency_ms": 0.1,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "dslparse": {
+          "domain": "DSLParse-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 44.97,
+          "p95_latency_ms": 49.35,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "fincalc": {
+          "domain": "FinCalc-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.07,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "geospatial": {
+          "domain": "GeoSpatial-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.04,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "graphsched": {
+          "domain": "GraphSched-RLVR",
+          "verifier_mode": "sandbox_structured_json",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.07,
+          "p95_latency_ms": 0.09,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "kernelos": {
+          "domain": "KernelOS-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.06,
+          "p95_latency_ms": 0.1,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "ledgerrecon": {
+          "domain": "LedgerRecon-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 52.7,
+          "p95_latency_ms": 54.96,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "logtrace": {
+          "domain": "LogTrace-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.06,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "mlsys": {
+          "domain": "MLSys-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.06,
+          "p95_latency_ms": 0.07,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "netproto": {
+          "domain": "NetProto-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.04,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "policyeval": {
+          "domain": "PolicyEval-RLVR",
+          "verifier_mode": "sandbox_pytest",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.04,
+          "p95_latency_ms": 0.06,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "pyetl": {
+          "domain": "PyETL-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 46.13,
+          "p95_latency_ms": 59.92,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "quantopt": {
+          "domain": "QuantOpt-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.06,
+          "p95_latency_ms": 0.08,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        },
+        "secpatch": {
+          "domain": "SecPatch-RLVR",
+          "verifier_mode": "workspace_multifile",
+          "total": 13,
+          "evaluated": 13,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 0,
+          "median_latency_ms": 513.84,
+          "p95_latency_ms": 551.07,
+          "failure_taxonomy": {
+            "OtherFailure": 13
+          }
+        },
+        "sqldebug": {
+          "domain": "SQLDebug-RLVR",
+          "verifier_mode": "duckdb_memory",
+          "total": 29,
+          "evaluated": 29,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 29,
+          "median_latency_ms": 0.0,
+          "p95_latency_ms": 0.01,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 29
+          }
+        },
+        "statesync": {
+          "domain": "StateSync-RLVR",
+          "verifier_mode": "wave9a_sdk",
+          "total": 24,
+          "evaluated": 24,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "anti_cheat_violations": 24,
+          "median_latency_ms": 0.06,
+          "p95_latency_ms": 0.07,
+          "failure_taxonomy": {
+            "AntiCheatBlocked": 24
+          }
+        }
+      },
+      "per_category": {
+        "anomaly_and_forensics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "auth_and_crypto": {
+          "evaluated": 3,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "business_and_state": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_btree_and_lsm": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cfg_and_dominators": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cidr_routing_and_acls": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_cpu_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_dag_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_daycount_and_bonds": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_fanout_joins": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_jwt_and_jws": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_network_flows_and_matching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_otel_trace_reconstruction": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_polygon_and_geofencing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_precedence_and_deny": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_race_and_atomicity": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_schema_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_semver_and_deps": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_tokenizers_and_packing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_unified_diff_patching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_vector_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat1_vpc_cidr_and_routing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_buffer_pool_and_pages": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_cancellation_and_cleanup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_crdts_and_convergence": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_cron_and_calendar": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dataflow_and_liveness": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dependency_resolution": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_dirty_parsing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_iam_and_scp_policy": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_lp_simplex_and_duality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_oauth2_oidc_pkce": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_paged_kv_cache_and_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_rate_limiters_and_shapers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_slo_burn_rate_and_budgets": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_spatial_indexing_and_knn": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_three_way_merge": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_virtual_memory_and_paging": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_wildcard_and_cidr": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_window_islands": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat2_yield_and_amortization": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_alert_dedup_and_routing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_ast_scope_and_symbols": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_auctions_and_mechanism_design": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_consistent_hashing_and_lb": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_filesystems_and_journaling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_geodesic_and_map_matching": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_hierarchical_rbac": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_idempotent_upsert": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_k8s_scheduling_and_quotas": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_mvcc_and_isolation": {
+          "evaluated": 8,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_quantization_and_numerics": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_rate_limiters": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_scd2_temporal": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_sharding_and_hashing": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_ssa_and_optimizations": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_tax_lots_and_wash_sales": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_uri_and_http": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat3_webhooks_and_replay": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_abac_conditions": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_aries_wal_recovery": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_config_and_env": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_corporate_actions": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_fleet_dispatch_and_vrp": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_http_caching_and_headers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_import_graph_refactoring": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_integer_opt_and_scheduling": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_k8s_network_policy_and_ingress": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_key_rotation_and_nonces": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_late_events_windows": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_log_parsing_and_redaction": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_logical_clocks_and_causality": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_memory_allocators_and_gc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_null_3vl_agg": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_raft_and_consensus": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_resilience_state_machines": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_sampling_and_speculative": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat4_type_inference_and_checking": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_api_signature_migration": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_boundaries_and_tenancy": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_dedup_and_join": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_distributed_parallelism": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_fair_queueing_and_rate_limits": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_funnel_cohort": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_idempotency_sagas_and_streams": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_ipc_signals_and_sync": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_lock_manager_and_deadlocks": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_portfolio_returns": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_dsl_ast": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_query_planner_and_optimizer": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_queues_and_backpressure": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_root_cause_and_topology": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_sessions_csrf_cookies": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_supply_chain_and_inventory": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_sweepline_and_visibility": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_terraform_graph_and_drift": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat5_transport_and_congestion": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_autograd_and_optimizers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_bytecode_vm_and_gc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_containers_and_isolation": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_deadlock_and_singleflight": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_dns_and_service_discovery": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_grid_and_portfolio_dispatch": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_locks_leases_and_membership": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_metrics_and_timeseries": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_policy_diff_and_audit": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_recursive_hierarchy": {
+          "evaluated": 5,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_risk_and_drawdown": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_safe_code_transforms": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_sharding_and_2pc": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_signed_urls_and_api_auth": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_streaming_rollups": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_temporal_geo_and_airspace": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_tls_x509_and_containers": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_wire_and_log_frames": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "cat6_workflow_and_saga_state": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "decimal_and_rounding": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "deser_and_agent": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "dirty_schema_and_dedup": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "injection_and_query": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ledger_invariants_and_close": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "path_and_fs": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "split_and_partial_settlements": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "ssrf_and_network": {
+          "evaluated": 2,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "temporal_and_cutoff": {
+          "evaluated": 4,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "per_difficulty": {
+        "easy": {
+          "evaluated": 9,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "expert": {
+          "evaluated": 1,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "hard": {
+          "evaluated": 171,
+          "passed": 0,
+          "pass_at_1": 0.0
+        },
+        "medium": {
+          "evaluated": 317,
+          "passed": 0,
+          "pass_at_1": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "AntiCheatBlocked": 485,
+        "OtherFailure": 13
+      },
+      "latency": {
+        "wall_clock_sec": 1.62,
+        "total_task_ms": 11408.34,
+        "median_ms": 0.05,
+        "p95_ms": 53.64,
+        "max_ms": 557.1
+      },
+      "environment": {
+        "python_version": "3.13.5",
+        "platform": "Linux-x86_64",
+        "cpu_count": 8,
+        "workers": 8,
+        "timeout_sec": 10.0,
+        "workspace_verifiers_enabled": true
+      },
+      "report_sha256": "19eab2799e90b7ac73b05b2ab57da851fc9e57c8232d04e064c2ef3b4a5daa14"
+    }
+  ]
+}
