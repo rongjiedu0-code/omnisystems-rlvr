@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlvr-verifier-sdk"
+version = "1.0.0"
+description = "Wave 9A Hardened Deterministic Anti-Cheat Verifier SDK for OmniSystems-RLVR"
+readme = "../README.md"
+requires-python = ">=3.10"
+license = {text = "CC-BY-NC-4.0"}
+keywords = ["rlvr", "verifier", "sandbox", "anti-cheat", "benchmark"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["rlvr_verifier_sdk"]
+
+[tool.setuptools.package-dir]
+rlvr_verifier_sdk = "."

@@ -1,0 +1,13 @@
+# Strictly exclude private commercial vault & local artifacts
+private_vault/
+../private_vault/
+*private_vault*
+*VAULT_MANIFEST*
+*COMMERCIAL_LICENSING*
+*.vault*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+eval_reports/

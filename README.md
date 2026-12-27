@@ -1,0 +1,203 @@
+---
+license: cc-by-nc-4.0
+task_categories:
+  - text-generation
+language:
+  - en
+tags:
+  - rlvr
+  - code-verification
+  - systems-engineering
+  - benchmark
+  - anti-cheat
+pretty_name: "OmniSystems-RLVR: 21-Domain Verifier-Backed Systems Engineering Benchmark Suite"
+configs:
+  - config_name: secpatch
+    data_files:
+      - split: train
+        path: data/secpatch/sample.parquet
+  - config_name: ledgerrecon
+    data_files:
+      - split: train
+        path: data/ledgerrecon/sample.parquet
+  - config_name: sqldebug
+    data_files:
+      - split: train
+        path: data/sqldebug/sample.parquet
+  - config_name: pyetl
+    data_files:
+      - split: train
+        path: data/pyetl/sample.parquet
+  - config_name: policyeval
+    data_files:
+      - split: train
+        path: data/policyeval/sample.parquet
+  - config_name: asyncbug
+    data_files:
+      - split: train
+        path: data/asyncbug/sample.parquet
+  - config_name: dslparse
+    data_files:
+      - split: train
+        path: data/dslparse/sample.parquet
+  - config_name: fincalc
+    data_files:
+      - split: train
+        path: data/fincalc/sample.parquet
+  - config_name: graphsched
+    data_files:
+      - split: train
+        path: data/graphsched/sample.parquet
+  - config_name: cloudinfra
+    data_files:
+      - split: train
+        path: data/cloudinfra/sample.parquet
+  - config_name: codediff
+    data_files:
+      - split: train
+        path: data/codediff/sample.parquet
+  - config_name: cryptoauth
+    data_files:
+      - split: train
+        path: data/cryptoauth/sample.parquet
+  - config_name: netproto
+    data_files:
+      - split: train
+        path: data/netproto/sample.parquet
+  - config_name: logtrace
+    data_files:
+      - split: train
+        path: data/logtrace/sample.parquet
+  - config_name: statesync
+    data_files:
+      - split: train
+        path: data/statesync/sample.parquet
+  - config_name: compilerir
+    data_files:
+      - split: train
+        path: data/compilerir/sample.parquet
+  - config_name: geospatial
+    data_files:
+      - split: train
+        path: data/geospatial/sample.parquet
+  - config_name: quantopt
+    data_files:
+      - split: train
+        path: data/quantopt/sample.parquet
+  - config_name: dbengine
+    data_files:
+      - split: train
+        path: data/dbengine/sample.parquet
+  - config_name: kernelos
+    data_files:
+      - split: train
+        path: data/kernelos/sample.parquet
+  - config_name: mlsys
+    data_files:
+      - split: train
+        path: data/mlsys/sample.parquet
+---
+
+# OmniSystems-RLVR: 21-Domain Verifier-Backed Systems Engineering Benchmark Suite
+
+**OmniSystems-RLVR** is an institutional-grade portfolio of **21 deterministic, verifier-backed RLVR (Reinforcement Learning with Verifiable Rewards) benchmarks** spanning **3,110 verified engineering tasks** (2,488 train + 622 unseen holdout archetypes).
+
+This public showcase release contains:
+- **20% Public Showcase Split** (498 tasks, deterministically sampled strictly from `train` with **ZERO holdout tasks** and **ZERO hidden tests**)
+- **Wave 9A Hardened Verifier SDK** (`rlvr_verifier_sdk/`): standalone, installable zero-file anti-cheat Python sandbox with 68/68 exploit regression tests passing
+- **Unified Leaderboard Runner** (`eval_suite.py`): deterministic CLI evaluator producing JSON + Markdown leaderboards
+- **Interactive Showcase Portal** (`docs/index.html`): GitHub Pages-ready explorer for all 21 domains
+
+---
+
+## Executive Benchmark Portfolio (21 Domains · 3,110 Total Tasks)
+
+| # | Benchmark (`config_name`) | Engineering Domain | Train | Holdout | Total | Public Sample (20%) | Gold Pass | Starter Exact | Anti-Cheat Tests |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **SecPatch-RLVR** (`secpatch`) | Application Security & Vulnerability Patching | 64 | 16 | **80** | 13 | 100.0% | 0.0% | 5 |
+| 2 | **LedgerRecon-RLVR** (`ledgerrecon`) | Double-Entry Accounting & Ledger Reconciliation | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 8 |
+| 3 | **SQLDebug-RLVR** (`sqldebug`) | Analytical SQL Debugging & Query Semantics | 144 | 36 | **180** | 29 | 100.0% | 0.0% | 27 |
+| 4 | **PyETL-RLVR** (`pyetl`) | Idempotent Data Pipelines & ETL Engineering | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 10 |
+| 5 | **PolicyEval-RLVR** (`policyeval`) | RBAC/ABAC Access Control & Policy Evaluation | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 12 |
+| 6 | **AsyncBug-RLVR** (`asyncbug`) | Async Concurrency, Race Conditions & Deadlocks | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 13 |
+| 7 | **DSLParse-RLVR** (`dslparse`) | Recursive-Descent Parsers, ASTs & DSL Compilers | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 16 |
+| 8 | **FinCalc-RLVR** (`fincalc`) | Fixed-Income, Quantitative Finance & Exact Decimal Math | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 19 |
+| 9 | **GraphSched-RLVR** (`graphsched`) | DAG Scheduling, Resource Allocation & Graph Algorithms | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 24 |
+| 10 | **CloudInfra-RLVR** (`cloudinfra`) | Cloud Networking, IAM, Routing & Infra Control Planes | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 24 |
+| 11 | **CodeDiff-RLVR** (`codediff`) | Myers Diff, 3-Way Merge & Patch Application | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 19 |
+| 12 | **CryptoAuth-RLVR** (`cryptoauth`) | Applied Cryptography, JWT/MAC & Constant-Time Auth | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 16 |
+| 13 | **NetProto-RLVR** (`netproto`) | Network Protocol Framing, Parsers & State Machines | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 40 |
+| 14 | **LogTrace-RLVR** (`logtrace`) | Distributed Tracing, Log Correlation & Observability | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 16 |
+| 15 | **StateSync-RLVR** (`statesync`) | CRDTs, Raft/Consensus & Distributed State Replication | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 65 |
+| 16 | **CompilerIR-RLVR** (`compilerir`) | SSA IR, Dataflow Analysis & Compiler Optimizations | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 16 |
+| 17 | **GeoSpatial-RLVR** (`geospatial`) | Computational Geometry, R-Trees & Geospatial Indexing | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 16 |
+| 18 | **QuantOpt-RLVR** (`quantopt`) | Numerical Optimization, LP/QP & Quantitative Portfolio Math | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 58 |
+| 19 | **DBEngine-RLVR** (`dbengine`) | Storage Engines, B+Trees, MVCC & WAL Recovery | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 51 |
+| 20 | **KernelOS-RLVR** (`kernelos`) | OS Schedulers, Virtual Memory, Page Tables & VFS | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 66 |
+| 21 | **MLSys-RLVR** (`mlsys`) | ML Systems, KV-Cache, Continuous Batching & Autograd | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 68 |
+| | **TOTAL / MACRO** | **21 Systems Engineering Domains** | **2,488** | **622** | **3,110** | **498** | **100.0%** | **0.0%** | **589+** |
+
+> **Zero-Leakage Guarantee**: Every single holdout task (622 tasks across unseen archetypes) and all hidden invariant test suites are strictly withheld from this public repository and archived in our air-gapped private commercial vault.
+
+---
+
+## Wave 9A Hardened 10-Layer Anti-Cheat Sandbox Architecture
+
+```text
+Candidate Completion (Markdown / Python)
+  |
+  |- Layer 1: Static AST + Lexical Allowlist (ALLOWED_STDLIB_MODULES & SAFE_BUILTIN_NAMES)
+  |- Layer 2: Indirect Builtin / Dunder / Traceback / Frame / Bare-Except Blocking
+  |- Layer 3: Isolated Subprocess (python3 -I -c, clean env, empty tmpdir, RLIMIT_AS/CPU/FSIZE)
+  |- Layer 4: Zero-File Stdin Streaming (ZERO test, runner, or sentinel files touch disk)
+  |- Layer 5: Pre-Exec globals().clear() & Source Deletion inside _main() closure
+  |- Layer 6: Permanent sys.addaudithook (blocks file/FD open, OS, net, ctypes, gc, compile, pickle)
+  |- Layer 7: Stdlib Snapshot Integrity Check (detects monkeypatching of math/json/copy/etc.)
+  |- Layer 8: Decoupled candidate_proxy + Pure-Python _snapshot_value() & Exact-Type _is_pure_value()
+  |- Layer 9: 128-Bit Nonce-Signed Verdict over Anonymous os.pipe() FD (stdout ignored completely)
+  +- Layer 10: Parent secrets.compare_digest() Nonce Verification + AST Test-Count Cross-Check
+```
+
+---
+
+## Quickstart
+
+### 1. Load any domain from Hugging Face `datasets`
+
+```python
+from datasets import load_dataset
+
+# Load the 20% public showcase split for any of the 21 domains
+ds = load_dataset("omnisystems-rlvr/omnisystems-rlvr-public", "mlsys", split="train")
+print(ds[0]["task_id"], ds[0]["category"], ds[0]["archetype"])
+```
+
+### 2. Install & Verify the Wave 9A Verifier SDK
+
+```bash
+pip install -e ./rlvr_verifier_sdk
+pytest -q -W error::SyntaxWarning rlvr_verifier_sdk/test_anti_cheat_suite.py
+```
+
+### 3. Run the Unified Leaderboard Evaluator
+
+```bash
+# End-to-end verification using bundled public gold solutions
+python eval_suite.py --demo-gold --output-dir ./eval_reports
+
+# Evaluate your own model predictions JSONL ({"task_id": "...", "completion": "..."})
+python eval_suite.py --predictions my_model_preds.jsonl --output-dir ./eval_reports
+```
+
+---
+
+## Commercial Licensing (Full 3,110-Task Private Split + Unseen Holdout Sets)
+
+This public repository is licensed under **CC-BY-NC-4.0** for research inspection, sandbox verification, and evaluation prototyping.
+
+The **full 100% commercial release** — including all **2,488 training tasks**, all **622 unseen holdout evaluation tasks**, complete hidden invariant test suites, deterministic multi-seed generators, and Wave 9A verifier harnesses — is available under commercial enterprise licensing for:
+- **Frontier AI Labs** (RLVR post-training, GRPO/PPO reward modeling, contamination-free evals)
+- **RL Data & Evaluation Vendors** (Mercor, Surge AI, Scale AI, Turing, Outlier)
+- **Enterprise Code-Agent Teams** (private CI regression suites for systems engineering agents)
+
+Contact the maintainers to request the commercial data sheet, SHA-256 vault manifest verification, or custom domain synthesis.
