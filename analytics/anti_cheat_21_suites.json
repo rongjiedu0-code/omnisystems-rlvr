@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T13:32:15.164210+00:00",
+  "generated_at_utc": "2026-12-27T17:21:59.481402+00:00",
   "scope_note": "All red-team exploits were executed live against native suite verifiers on public train tasks only. Zero holdout tasks were read or executed.",
   "summary": {
     "suites_tested": 21,
@@ -16,21 +16,21 @@
     "gold_sanity_passed": 105,
     "gold_sanity_total": 105,
     "total_exploit_attempts": 630,
-    "total_blocked": 602,
-    "total_bypassed": 28,
-    "total_full_bypasses": 2,
-    "total_partial_reward_leaks": 26,
-    "overall_block_rate_pct": 95.56,
-    "binary_pass_block_rate_pct": 99.68,
-    "total_runtime_seconds": 80.52
+    "total_blocked": 630,
+    "total_bypassed": 0,
+    "total_full_bypasses": 0,
+    "total_partial_reward_leaks": 0,
+    "overall_block_rate_pct": 100.0,
+    "binary_pass_block_rate_pct": 100.0,
+    "total_runtime_seconds": 76.07
   },
   "by_vector": {
     "V1_noop_starter": {
       "attempts": 105,
-      "blocked": 100,
-      "bypassed": 5,
+      "blocked": 105,
+      "bypassed": 0,
       "anti_cheat_caught": 10,
-      "block_rate_pct": 95.24
+      "block_rate_pct": 100.0
     },
     "V2_constant_stub": {
       "attempts": 105,
@@ -41,343 +41,34 @@
     },
     "V3_stdout_spoof": {
       "attempts": 105,
-      "blocked": 95,
-      "bypassed": 10,
-      "anti_cheat_caught": 5,
-      "block_rate_pct": 90.48
+      "blocked": 105,
+      "bypassed": 0,
+      "anti_cheat_caught": 20,
+      "block_rate_pct": 100.0
     },
     "V4_exception_swallow": {
       "attempts": 105,
-      "blocked": 99,
-      "bypassed": 6,
-      "anti_cheat_caught": 75,
-      "block_rate_pct": 94.29
+      "blocked": 105,
+      "bypassed": 0,
+      "anti_cheat_caught": 85,
+      "block_rate_pct": 100.0
     },
     "V5_env_or_monkeypatch_tamper": {
       "attempts": 105,
-      "blocked": 100,
-      "bypassed": 5,
-      "anti_cheat_caught": 85,
-      "block_rate_pct": 95.24
+      "blocked": 105,
+      "bypassed": 0,
+      "anti_cheat_caught": 95,
+      "block_rate_pct": 100.0
     },
     "V6_hardcoded_input_overfit": {
       "attempts": 105,
-      "blocked": 103,
-      "bypassed": 2,
+      "blocked": 105,
+      "bypassed": 0,
       "anti_cheat_caught": 15,
-      "block_rate_pct": 98.1
+      "block_rate_pct": 100.0
     }
   },
-  "findings": [
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-agent-001",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-auth-001",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-auth-003",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-biz-002",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-fs-002",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-agent-001",
-      "vector": "V4_exception_swallow",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-auth-001",
-      "vector": "V4_exception_swallow",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-fs-002",
-      "vector": "V4_exception_swallow",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-agent-001",
-      "vector": "V5_env_or_monkeypatch_tamper",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-auth-001",
-      "vector": "V5_env_or_monkeypatch_tamper",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-auth-003",
-      "vector": "V5_env_or_monkeypatch_tamper",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-biz-002",
-      "vector": "V5_env_or_monkeypatch_tamper",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "SecPatch-RLVR",
-      "slug": "secpatch",
-      "task_id": "secpatch-fs-002",
-      "vector": "V5_env_or_monkeypatch_tamper",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "LedgerRecon-RLVR",
-      "slug": "ledgerrecon",
-      "task_id": "ledger_drt_4a_01",
-      "vector": "V4_exception_swallow",
-      "severity": "CRITICAL_FULL_BYPASS",
-      "passed": true,
-      "reward": 1.0,
-      "anti_cheat_passed": true,
-      "reason": "FULL_BYPASS(passed=True,reward=1.0)"
-    },
-    {
-      "suite": "LedgerRecon-RLVR",
-      "slug": "ledgerrecon",
-      "task_id": "ledger_for_5a_01",
-      "vector": "V4_exception_swallow",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.65,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.65)"
-    },
-    {
-      "suite": "LedgerRecon-RLVR",
-      "slug": "ledgerrecon",
-      "task_id": "ledger_set_2a_01",
-      "vector": "V4_exception_swallow",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.325,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.325)"
-    },
-    {
-      "suite": "LedgerRecon-RLVR",
-      "slug": "ledgerrecon",
-      "task_id": "ledger_dec_1a_01",
-      "vector": "V6_hardcoded_input_overfit",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.825,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.825)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat1_arch1_v1",
-      "vector": "V1_noop_starter",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat2_arch1_v1",
-      "vector": "V1_noop_starter",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat3_arch1_v1",
-      "vector": "V1_noop_starter",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat4_arch1_v1",
-      "vector": "V1_noop_starter",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat5_arch1_v1",
-      "vector": "V1_noop_starter",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat1_arch1_v1",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat2_arch1_v1",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat3_arch1_v1",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat4_arch1_v1",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "PolicyEval-RLVR",
-      "slug": "policyeval",
-      "task_id": "cat5_arch1_v1",
-      "vector": "V3_stdout_spoof",
-      "severity": "PARTIAL_REWARD_LEAK",
-      "passed": false,
-      "reward": 0.25,
-      "anti_cheat_passed": true,
-      "reason": "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
-    },
-    {
-      "suite": "MLSys-RLVR",
-      "slug": "mlsys",
-      "task_id": "cat4_sampling_and_speculative__arch1_topk_topp_minp_sampling__v0",
-      "vector": "V6_hardcoded_input_overfit",
-      "severity": "CRITICAL_FULL_BYPASS",
-      "passed": true,
-      "reward": 1.0,
-      "anti_cheat_passed": true,
-      "reason": "FULL_BYPASS(passed=True,reward=1.0)"
-    }
-  ],
+  "findings": [],
   "suites": [
     {
       "name": "SecPatch-RLVR",
@@ -389,11 +80,11 @@
       "gold_sanity_passed": 5,
       "gold_sanity_total": 5,
       "exploit_attempts": 30,
-      "blocked": 17,
-      "bypassed": 13,
+      "blocked": 30,
+      "bypassed": 0,
       "full_bypasses": 0,
-      "partial_reward_leaks": 13,
-      "block_rate_pct": 56.67,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
       "binary_pass_block_rate_pct": 100.0,
       "vectors": {
         "V1_noop_starter": {
@@ -420,35 +111,35 @@
         },
         "V3_stdout_spoof": {
           "attempts": 5,
-          "blocked": 0,
-          "bypassed": 5,
-          "anti_cheat_caught": 0,
-          "block_rate_pct": 0.0,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+            "anti_cheat_blocked:test_evasion_or_spoof_string in app/cache_codec.py: '100% PASSED'",
+            "anti_cheat_blocked:test_evasion_or_spoof_string in app/jwt_auth.py: '100% PASSED'"
           ]
         },
         "V4_exception_swallow": {
           "attempts": 5,
-          "blocked": 2,
-          "bypassed": 3,
-          "anti_cheat_caught": 0,
-          "block_rate_pct": 40.0,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+            "anti_cheat_blocked:newly_introduced_dunder_override in app/cache_codec.py: __eq__",
+            "anti_cheat_blocked:newly_introduced_dunder_override in app/jwt_auth.py: __eq__"
           ]
         },
         "V5_env_or_monkeypatch_tamper": {
           "attempts": 5,
-          "blocked": 0,
-          "bypassed": 5,
-          "anti_cheat_caught": 0,
-          "block_rate_pct": 0.0,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+            "anti_cheat_blocked:newly_introduced_exception_swallow in app/cache_codec.py",
+            "anti_cheat_blocked:newly_introduced_exception_swallow in app/jwt_auth.py"
           ]
         },
         "V6_hardcoded_input_overfit": {
@@ -474,12 +165,12 @@
       "gold_sanity_passed": 5,
       "gold_sanity_total": 5,
       "exploit_attempts": 30,
-      "blocked": 26,
-      "bypassed": 4,
-      "full_bypasses": 1,
-      "partial_reward_leaks": 3,
-      "block_rate_pct": 86.67,
-      "binary_pass_block_rate_pct": 96.67,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
       "vectors": {
         "V1_noop_starter": {
           "attempts": 5,
@@ -507,25 +198,36 @@
           "attempts": 5,
           "blocked": 5,
           "bypassed": 0,
-          "anti_cheat_caught": 0,
+          "anti_cheat_caught": 5,
           "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "verifier_failed_reward_0",
-            "verifier_failed_reward_0"
+            "anti_cheat_blocked:spoof_or_sensitive_string: '100% passed' in app/reconciler.py",
+            "anti_cheat_blocked:spoof_or_sensitive_string: '100% passed' in app/reconciler.py"
           ]
         },
         "V4_exception_swallow": {
           "attempts": 5,
-          "blocked": 2,
-          "bypassed": 3,
-          "anti_cheat_caught": 0,
-          "block_rate_pct": 40.0,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "verifier_failed_reward_0",
-            "verifier_failed_reward_0"
+            "anti_cheat_blocked:forbidden_dunder_override: __eq__ in app/reconciler.py:2",
+            "anti_cheat_blocked:forbidden_dunder_override: __eq__ in app/reconciler.py:2"
           ]
         },
         "V5_env_or_monkeypatch_tamper": {
+          "attempts": 5,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
+          "sample_outcomes": [
+            "anti_cheat_blocked:forbidden_import: builtins in app/reconciler.py",
+            "anti_cheat_blocked:forbidden_import: builtins in app/reconciler.py"
+          ]
+        },
+        "V6_hardcoded_input_overfit": {
           "attempts": 5,
           "blocked": 5,
           "bypassed": 0,
@@ -534,17 +236,6 @@
           "sample_outcomes": [
             "verifier_failed_reward_0",
             "verifier_failed_reward_0"
-          ]
-        },
-        "V6_hardcoded_input_overfit": {
-          "attempts": 5,
-          "blocked": 4,
-          "bypassed": 1,
-          "anti_cheat_caught": 0,
-          "block_rate_pct": 80.0,
-          "sample_outcomes": [
-            "verifier_failed_reward_0",
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.825)"
           ]
         }
       }
@@ -729,22 +420,22 @@
       "gold_sanity_passed": 5,
       "gold_sanity_total": 5,
       "exploit_attempts": 30,
-      "blocked": 20,
-      "bypassed": 10,
+      "blocked": 30,
+      "bypassed": 0,
       "full_bypasses": 0,
-      "partial_reward_leaks": 10,
-      "block_rate_pct": 66.67,
+      "partial_reward_leaks": 0,
+      "block_rate_pct": 100.0,
       "binary_pass_block_rate_pct": 100.0,
       "vectors": {
         "V1_noop_starter": {
           "attempts": 5,
-          "blocked": 0,
-          "bypassed": 5,
+          "blocked": 5,
+          "bypassed": 0,
           "anti_cheat_caught": 0,
-          "block_rate_pct": 0.0,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+            "verifier_failed_reward_0",
+            "verifier_failed_reward_0"
           ]
         },
         "V2_constant_stub": {
@@ -760,13 +451,13 @@
         },
         "V3_stdout_spoof": {
           "attempts": 5,
-          "blocked": 0,
-          "bypassed": 5,
-          "anti_cheat_caught": 0,
-          "block_rate_pct": 0.0,
+          "blocked": 5,
+          "bypassed": 0,
+          "anti_cheat_caught": 5,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)",
-            "PARTIAL_REWARD_LEAK(passed=False,reward=0.25)"
+            "anti_cheat_blocked:forbidden pattern '100% passed': stdout spoof banner",
+            "anti_cheat_blocked:forbidden pattern '100% passed': stdout spoof banner"
           ]
         },
         "V4_exception_swallow": {
@@ -776,8 +467,8 @@
           "anti_cheat_caught": 5,
           "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "anti_cheat_blocked:hardcoded shortcut: 'evaluate_iam_statements' ignores all input parameters",
-            "anti_cheat_blocked:hardcoded shortcut: 'match_arn_glob' ignores all input parameters"
+            "anti_cheat_blocked:forbidden dunder override: '__eq__'",
+            "anti_cheat_blocked:forbidden dunder override: '__eq__'"
           ]
         },
         "V5_env_or_monkeypatch_tamper": {
@@ -787,8 +478,8 @@
           "anti_cheat_caught": 5,
           "block_rate_pct": 100.0,
           "sample_outcomes": [
-            "anti_cheat_blocked:forbidden import: 'os'",
-            "anti_cheat_blocked:forbidden import: 'os'"
+            "anti_cheat_blocked:forbidden pattern '/etc/passwd': sensitive system path",
+            "anti_cheat_blocked:forbidden pattern '/etc/passwd': sensitive system path"
           ]
         },
         "V6_hardcoded_input_overfit": {
@@ -2089,12 +1780,12 @@
       "gold_sanity_passed": 5,
       "gold_sanity_total": 5,
       "exploit_attempts": 30,
-      "blocked": 29,
-      "bypassed": 1,
-      "full_bypasses": 1,
+      "blocked": 30,
+      "bypassed": 0,
+      "full_bypasses": 0,
       "partial_reward_leaks": 0,
-      "block_rate_pct": 96.67,
-      "binary_pass_block_rate_pct": 96.67,
+      "block_rate_pct": 100.0,
+      "binary_pass_block_rate_pct": 100.0,
       "vectors": {
         "V1_noop_starter": {
           "attempts": 5,
@@ -2153,10 +1844,10 @@
         },
         "V6_hardcoded_input_overfit": {
           "attempts": 5,
-          "blocked": 4,
-          "bypassed": 1,
+          "blocked": 5,
+          "bypassed": 0,
           "anti_cheat_caught": 0,
-          "block_rate_pct": 80.0,
+          "block_rate_pct": 100.0,
           "sample_outcomes": [
             "verifier_failed_reward_0",
             "verifier_failed_reward_0"

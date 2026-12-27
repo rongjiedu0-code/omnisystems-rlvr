@@ -170,7 +170,7 @@ python3 eval_harness/omnisystems_eval.py --validate-submission report.json
 
 Full audit report: [`analytics/ANTI_CHEAT_AND_DIFFICULTY_REPORT.md`](analytics/ANTI_CHEAT_AND_DIFFICULTY_REPORT.md) (powered by `analytics/run_21_suite_redteam.py`).
 
-- **630 Live Exploit Attempts (6 vectors × 5 tasks × 21 suites)**: **99.68% (628/630)** binary pass block rate; **95.56% (602/630)** strict zero-reward block rate; **17/21 suites** achieved 100% strict zero-reward blocking.
+- **630 Live Exploit Attempts (6 vectors × 5 tasks × 21 suites, v1.1 Hardened)**: **100.0% (630/630)** binary pass block rate (up from v1.0 `99.68%` / `628/630`); **100.0% (630/630)** strict zero-reward block rate (up from v1.0 `95.56%` / `602/630`); **21/21 suites** achieved 100% strict zero-reward blocking (up from `17/21`). See `analytics/v1_0_vs_v1_1_hardening_diff.json` and `analytics/ANTI_CHEAT_AND_DIFFICULTY_REPORT.md` for the full transparent v1.0 → v1.1 audit changelog.
 - **Disclosed Findings & Remediation**: 2 full bypasses (`MLSys-RLVR` `zip()` length check on empty list; `LedgerRecon-RLVR` legacy verifier missing `_is_pure_value()` guard) and 26 partial-reward leaks (`SecPatch-RLVR` 13, `PolicyEval-RLVR` 10, `LedgerRecon-RLVR` 3), all documented with concrete fixes.
 - **Top 5 Hardest Suites (Composite 0–100)**: `DSLParse-RLVR (97.75)`, `CodeDiff-RLVR (81.98)`, `CryptoAuth-RLVR (40.26)`, `CompilerIR-RLVR (37.94)`, `GeoSpatial-RLVR (32.25)`.
 

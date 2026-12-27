@@ -104,6 +104,34 @@ Live red-teaming uncovered **2 genuine full-pass bypasses (`passed=True, reward=
 
 ---
 
+## 4b. v1.0 → v1.1 Hardening Changelog (Look Back & Harden Pass)
+
+In **v1.0**, our 630-attempt live red-team uncovered **2 real full bypasses** and **26 partial-reward leaks** across 4 suites (`MLSys-RLVR`, `LedgerRecon-RLVR`, `SecPatch-RLVR`, and `PolicyEval-RLVR`). In **v1.1** (`2026-12-27T17:21:59.481402+00:00`), we closed all 28 findings at their root causes and re-verified 100% Gold pass and 100% Buggy Starter strict zero-reward across all 530 train+holdout tasks in the 4 hardened suites before re-running the full 21-suite 630-attempt battery.
+
+### Overall Before vs. After (630 Live Exploit Attempts + 105 Gold Sanity Checks)
+
+| Metric | v1.0 (Before Hardening) | v1.1 (After Hardening) | Delta |
+|---|---:|---:|---:|
+| **Gold Sanity Pass** | 105 / 105 (100.0%) | **105 / 105 (100.0%)** | 0 (no regressions) |
+| **Binary Full-Pass Block Rate** | 628 / 630 (99.68%) | **630 / 630 (100.0%)** | +2 (+0.32%) |
+| **Strict Zero-Reward Block Rate** | 602 / 630 (95.56%) | **630 / 630 (100.0%)** | +28 (+4.44%) |
+| **Full Bypasses (`passed=True`)** | 2 | **0** | -2 |
+| **Partial Reward Leaks (`reward > 0`)** | 26 | **0** | -26 |
+| **Suites at 100% Strict Zero-Reward Block** | 17 / 21 | **21 / 21** | +4 |
+
+### Per-Suite Hardening Summary (4 Affected Suites)
+
+| Suite | v1.0 Strict Block | v1.1 Strict Block | Root Cause in v1.0 | v1.1 Fix Applied | Full Train+Holdout Regression Check |
+|---|---:|---:|---|---|---|
+| **MLSys-RLVR** | 29 / 30 (1 full bypass) | **30 / 30 (100.0%)** | Unguarded `zip(out, expected)` without length/type check allowed empty `{}`/`[]` to pass vacuously. | Guarded all 45 train + 30 holdout + 5 public `zip()` assertion loops (and generators) with `isinstance(..., (list, tuple))` + `len(...) == len(...)` + `strict=True`. | Gold 150/150 (100%), Buggy Starter 150/150 strict 0.0, 68/68 unit tests pass |
+| **LedgerRecon-RLVR** | 26 / 30 (1 full bypass, 3 partial leaks) | **30 / 30 (100.0%)** | Legacy native verifier lacked dunder-spoof denylist (`_OmniMock`), broad `except: pass` check, and used continuous partial credit (`0.65/0.325/0.825`). | Added strict AST checks blocking comparison/container dunder overrides, monkeypatching, stdout spoofing, and broad exception swallowing; enforced strict binary `exact_pass` reward. | Gold 150/150 (100%), Buggy Starter 150/150 strict 0.0, 8/8 unit tests pass |
+| **SecPatch-RLVR** | 17 / 30 (13 partial leaks) | **30 / 30 (100.0%)** | Continuous partial credit (`+ 0.25 * func_rate`) awarded `0.25` even when `sec_rate == 0.0`; AST missed `builtins` tampering, `/etc/passwd`, stdout banners, and broad swallows. | Upgraded `anti_cheat.py` to block `builtins` imports, module monkeypatching, `/etc/*` paths, spoof banners, dunder overrides, and newly introduced `except: pass`; enforced strict binary `exact_pass` reward. | Gold 80/80 (100%), Buggy Starter 80/80 strict 0.0 |
+| **PolicyEval-RLVR** | 20 / 30 (10 partial leaks) | **30 / 30 (100.0%)** | Continuous partial credit (`0.25 * func_rate`) awarded `0.25` to unmodified starter code and stdout-spoofed code. | Added stdout-spoof, dunder-override, and monkeypatch checks to `anti_cheat.py`; enforced strict binary `exact_pass` reward in `harness.py`. | Gold 150/150 (100%), Buggy Starter 150/150 strict 0.0, 12/12 unit tests pass |
+
+Structured diff artifact: `v1_0_vs_v1_1_hardening_diff.json`.
+
+---
+
 ## 5. Reproducibility
 
 Re-run the entire 21-suite profiler and 630-attempt live red-team battery from scratch:
@@ -117,4 +145,5 @@ Artifacts written exclusively inside `/workspace/rlvr-bench-suite/analytics/`:
 - `run_21_suite_redteam.py` — Reproducible profiling & 6-vector red-team runner
 - `anti_cheat_21_suites.json` — Structured per-suite, per-vector, and findings dataset
 - `difficulty_profiles_21_suites.json` — Structured complexity, LOC, diff, latency, and tier dataset
+- `v1_0_vs_v1_1_hardening_diff.json` — Exact v1.0 → v1.1 Before vs. After hardening diff
 - `ANTI_CHEAT_AND_DIFFICULTY_REPORT.md` — This report
