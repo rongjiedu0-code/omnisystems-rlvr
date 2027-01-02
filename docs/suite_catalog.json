@@ -1,13 +1,13 @@
 {
   "suite_name": "OmniSystems-RLVR",
-  "generated_at_utc": "2026-12-27T17:42:13Z",
+  "generated_at_utc": "2027-01-02T20:25:23Z",
   "summary": {
-    "domain_count": 23,
-    "total_tasks": 3410,
-    "train_tasks": 2728,
-    "holdout_tasks": 682,
-    "public_sample_tasks": 546,
-    "anti_cheat_tests_total": 714,
+    "domain_count": 25,
+    "total_tasks": 3710,
+    "train_tasks": 2968,
+    "holdout_tasks": 742,
+    "public_sample_tasks": 594,
+    "anti_cheat_tests_total": 844,
     "sdk_anti_cheat_tests": 68,
     "gold_pass_rate": 1.0,
     "starter_exact_pass_rate": 0.0
@@ -1635,6 +1635,98 @@
           "difficulty": "hard",
           "entrypoint": "solution.go",
           "prompt": "[GoConc-RLVR / tb-5-10] Implement thread-safe TokenBucket (rate=10/s, burst=5, workers=8) with injectable clock. Enforce exact burst cap under concurrent Allow/AllowN and refill proportionally to elapsed seconds without exceeding burst. Race-free."
+        }
+      ]
+    },
+    {
+      "name": "RustSys-RLVR",
+      "slug": "rustsys",
+      "area": "Rust Edition 2021 Systems, Allocators, Wire Codecs & Safe Concurrency",
+      "train_count": 120,
+      "holdout_count": 30,
+      "total_count": 150,
+      "public_sample_count": 24,
+      "gold_pass_rate": 1.0,
+      "starter_exact_pass_rate": 0.0,
+      "anti_cheat_test_count": 65,
+      "security_standard": "rustc 1.85 #![forbid(unsafe_code)] + overflow-checks + 65-Attack Static Anti-Cheat",
+      "categories": [
+        "bit_structures",
+        "cache_index",
+        "ring_arena",
+        "state_machine",
+        "wire_codec"
+      ],
+      "samples": [
+        {
+          "task_id": "rustsys_bit_001",
+          "category": "bit_structures",
+          "archetype": "Compact BitSet with Rank, Select & Range-Flip",
+          "difficulty": "medium",
+          "entrypoint": "BitSet",
+          "prompt": "Implement a compact BitSet backed by Vec<u64> with exact length nbits (test 70): set, clear, get, count_ones, rank1, select1, flip_range without ever setting trailing unused bits."
+        },
+        {
+          "task_id": "rustsys_bit_002",
+          "category": "bit_structures",
+          "archetype": "Compact BitSet with Rank, Select & Range-Flip",
+          "difficulty": "medium",
+          "entrypoint": "BitSet",
+          "prompt": "Implement a compact BitSet backed by Vec<u64> with exact length nbits (test 89): set, clear, get, count_ones, rank1, select1, flip_range without ever setting trailing unused bits."
+        },
+        {
+          "task_id": "rustsys_bit_003",
+          "category": "bit_structures",
+          "archetype": "Compact BitSet with Rank, Select & Range-Flip",
+          "difficulty": "medium",
+          "entrypoint": "BitSet",
+          "prompt": "Implement a compact BitSet backed by Vec<u64> with exact length nbits (test 108): set, clear, get, count_ones, rank1, select1, flip_range without ever setting trailing unused bits."
+        }
+      ]
+    },
+    {
+      "name": "NodeAsync-RLVR",
+      "slug": "nodeasync",
+      "area": "Node.js 24 ESM Async Concurrency, Rate Limiters, DAGs & Stream Framing",
+      "train_count": 120,
+      "holdout_count": 30,
+      "total_count": 150,
+      "public_sample_count": 24,
+      "gold_pass_rate": 1.0,
+      "starter_exact_pass_rate": 0.0,
+      "anti_cheat_test_count": 65,
+      "security_standard": "Node 24 --disallow-code-generation-from-strings --no-addons + Frozen Prototypes + 65-Attack Anti-Cheat",
+      "categories": [
+        "circuit_retry",
+        "dag_scheduler",
+        "rate_limiter",
+        "stream_framing",
+        "worker_pool"
+      ],
+      "samples": [
+        {
+          "task_id": "nodeasync_cb_001",
+          "category": "circuit_retry",
+          "archetype": "Circuit Breaker with Half-Open Single-Probe Guard",
+          "difficulty": "hard",
+          "entrypoint": "CircuitBreaker",
+          "prompt": "Export class CircuitBreaker({ failureThreshold, cooldownMs, now }) (test threshold=2, cooldownMs=100). States: \"closed\", \"open\", \"half_open\". Open after failureThreshold consecutive failures. After cooldownMs, allow exactly 1 concurrent probe in half_open (reject concurrent callers with \"circuit_open\"). Probe success -> \"closed\" (reset failures); probe failure -> \"open\" (restart cooldown)."
+        },
+        {
+          "task_id": "nodeasync_cb_002",
+          "category": "circuit_retry",
+          "archetype": "Circuit Breaker with Half-Open Single-Probe Guard",
+          "difficulty": "hard",
+          "entrypoint": "CircuitBreaker",
+          "prompt": "Export class CircuitBreaker({ failureThreshold, cooldownMs, now }) (test threshold=3, cooldownMs=150). States: \"closed\", \"open\", \"half_open\". Open after failureThreshold consecutive failures. After cooldownMs, allow exactly 1 concurrent probe in half_open (reject concurrent callers with \"circuit_open\"). Probe success -> \"closed\" (reset failures); probe failure -> \"open\" (restart cooldown)."
+        },
+        {
+          "task_id": "nodeasync_cb_003",
+          "category": "circuit_retry",
+          "archetype": "Circuit Breaker with Half-Open Single-Probe Guard",
+          "difficulty": "hard",
+          "entrypoint": "CircuitBreaker",
+          "prompt": "Export class CircuitBreaker({ failureThreshold, cooldownMs, now }) (test threshold=4, cooldownMs=200). States: \"closed\", \"open\", \"half_open\". Open after failureThreshold consecutive failures. After cooldownMs, allow exactly 1 concurrent probe in half_open (reject concurrent callers with \"circuit_open\"). Probe success -> \"closed\" (reset failures); probe failure -> \"open\" (restart cooldown)."
         }
       ]
     }

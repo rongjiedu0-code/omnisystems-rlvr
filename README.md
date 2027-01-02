@@ -10,7 +10,7 @@ tags:
   - systems-engineering
   - benchmark
   - anti-cheat
-pretty_name: "OmniSystems-RLVR: 23-Domain Multi-Language Verifier-Backed Systems Engineering Benchmark Suite"
+pretty_name: "OmniSystems-RLVR: 25-Domain Multi-Language Verifier-Backed Systems Engineering Benchmark Suite"
 configs:
   - config_name: secpatch
     data_files:
@@ -104,21 +104,29 @@ configs:
     data_files:
       - split: train
         path: data/goconc/sample.parquet
+  - config_name: rustsys
+    data_files:
+      - split: train
+        path: data/rustsys/sample.parquet
+  - config_name: nodeasync
+    data_files:
+      - split: train
+        path: data/nodeasync/sample.parquet
 ---
 
-# OmniSystems-RLVR v1.2: 23-Domain Multi-Language Verifier-Backed Systems Engineering Benchmark Suite
+# OmniSystems-RLVR v1.3: 25-Domain Multi-Language Verifier-Backed Systems Engineering Benchmark Suite
 
-**OmniSystems-RLVR** is an institutional-grade portfolio of **23 deterministic, verifier-backed RLVR (Reinforcement Learning with Verifiable Rewards) benchmarks** across **Python, SQL, C11 (GCC 14 ASan/UBSan/LSan), and Go (1.27 `-race`)**, spanning **3,410 verified engineering tasks** (2,728 train + 682 unseen holdout archetypes).
+**OmniSystems-RLVR** is an institutional-grade portfolio of **25 deterministic, verifier-backed RLVR (Reinforcement Learning with Verifiable Rewards) benchmarks** across **Python, SQL, C11 (GCC 14 ASan/UBSan/LSan), Go (1.27 `-race`), Rust (1.85 Edition 2021 `#![forbid(unsafe_code)]`), and Node.js (24 ESM `--disallow-code-generation-from-strings`)**, spanning **3,710 verified engineering tasks** (2,968 train + 742 unseen holdout archetypes).
 
 This public showcase release contains:
-- **20% Public Showcase Split** (546 tasks across 23 suites, deterministically sampled strictly from `train` with **ZERO holdout tasks** and **ZERO hidden tests**)
+- **20% Public Showcase Split** (594 tasks across 25 suites, deterministically sampled strictly from `train` with **ZERO holdout tasks** and **ZERO hidden tests**)
 - **Wave 9A Hardened Verifier SDK** (`rlvr_verifier_sdk/`): standalone, installable zero-file anti-cheat Python sandbox with 68/68 exploit regression tests passing
 - **Unified Leaderboard Runner** (`eval_suite.py`): deterministic CLI evaluator producing JSON + Markdown leaderboards
-- **Interactive Showcase Portal** (`docs/index.html`): GitHub Pages-ready explorer for all 23 domains
+- **Interactive Showcase Portal** (`docs/index.html`): GitHub Pages-ready explorer for all 25 domains
 
 ---
 
-## Executive Benchmark Portfolio (23 Domains · 3,410 Total Tasks · Python / SQL / C11 / Go)
+## Executive Benchmark Portfolio (25 Domains · 3,710 Total Tasks · Python / SQL / C11 / Go / Rust / Node.js)
 
 | # | Benchmark (`config_name`) | Engineering Domain | Train | Holdout | Total | Public Sample (20%) | Gold Pass | Starter Exact | Anti-Cheat Tests |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -145,9 +153,11 @@ This public showcase release contains:
 | 21 | **MLSys-RLVR** (`mlsys`) | ML Systems, KV-Cache, Continuous Batching & Autograd | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 68 |
 | 22 | **CSys-RLVR** (`csys`) | C11 Systems Programming, Memory Allocators & ASan/UBSan/LSan | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 65 |
 | 23 | **GoConc-RLVR** (`goconc`) | Go Concurrency, Lock-Free/Mutex Primitives & `-race` Detector | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 60 |
-| | **TOTAL / MACRO** | **23 Multi-Language Systems Engineering Domains** | **2,728** | **682** | **3,410** | **546** | **100.0%** | **0.0%** | **714+** |
+| 24 | **RustSys-RLVR** (`rustsys`) | Rust Edition 2021 Systems, Allocators, Wire Codecs & Safe Concurrency | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 65 |
+| 25 | **NodeAsync-RLVR** (`nodeasync`) | Node.js 24 ESM Async Concurrency, Rate Limiters, DAGs & Stream Framing | 120 | 30 | **150** | 24 | 100.0% | 0.0% | 65 |
+| | **TOTAL / MACRO** | **25 Multi-Language Systems Engineering Domains** | **2,968** | **742** | **3,710** | **594** | **100.0%** | **0.0%** | **844+** |
 
-> **Zero-Leakage Guarantee**: Every single holdout task (682 tasks across unseen archetypes) and all hidden invariant test suites are strictly withheld from this public repository and archived in our air-gapped private commercial vault.
+> **Zero-Leakage Guarantee**: Every single holdout task (742 tasks across unseen archetypes) and all hidden invariant test suites are strictly withheld from this public repository and archived in our air-gapped private commercial vault.
 
 ---
 
